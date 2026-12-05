@@ -25,38 +25,51 @@ function layout(structure) {
       let far = pair.slice(); far.splice(far.indexOf(near), 1); far = far[0];
       electrons.push({ x: cx - ux * 5.6, y: cy - uy * 5.6, origin: near, kind: 'bond', bond: b }, { x: cx + ux * 5.6, y: cy + uy * 5.6, origin: far, kind: 'bond', bond: b });
     });
-    bondDraw.push({ b, A, B, ux, uy, nx, ny, len });
+    const dative = b.pairs.find(pr => pr[0] === pr[1]);
+    bondDraw.push({ b, A, B, ux, uy, nx, ny, len, donor: dative ? dative[0] : null });
   }
   atoms.forEach((a, i) => {
     if (!a.lone) return;
     const dirs = [];
     for (const b of bonds) if (b.a === i || b.b === i) { const o = pos[b.a === i ? b.b : b.a]; dirs.push(Math.atan2(o.y - pos[i].y, o.x - pos[i].x)); }
-    // sen enlaces dentro do fragmento: mira lonxe do centro do composto se é un ión
-    const picked = [];
+    const toward = o => Math.atan2(pos[o].y - pos[i].y, pos[o].x - pos[i].x);
+    // electróns que veñen doutro fragmento (o metal que os cedeu): o seu par mira cara a ese átomo
+    const foreign = [...new Set(a.lo.filter(o => o !== i && atoms[o].frag !== a.frag))];
     const groups = Math.ceil(a.lone / 2);
-    const ref = dirs.length ? dirs : (ionic ? [Math.atan2(-pos[i].y, -pos[i].x)] : []);
-    const usedRef = dirs.length ? ref : [];
-    if (!dirs.length) picked.push(ref.length ? ref[0] + Math.PI / 4 : -Math.PI / 2);
+    const picked = [];
+    if (!dirs.length) foreign.slice(0, groups).forEach(o => picked.push(toward(o)));
+    if (!dirs.length && !picked.length) picked.push(ionic ? Math.atan2(-pos[i].y, -pos[i].x) + Math.PI / 4 : -Math.PI / 2);
     while (picked.length < groups) {
       let best = 0, bestScore = -1;
       for (let s = 0; s < 72; s++) {
         const ang = s * Math.PI / 36;
-        const all = [...usedRef, ...picked];
-        const score = all.length ? Math.min(...all.map(d => Math.abs(Math.atan2(Math.sin(ang - d), Math.cos(ang - d))))) : 1;
+        const all = [...dirs, ...picked];
+        const score = Math.min(...all.map(d => Math.abs(Math.atan2(Math.sin(ang - d), Math.cos(ang - d)))));
         if (score > bestScore + 1e-6) { bestScore = score; best = ang; }
       }
       picked.push(best);
     }
     const dist = radius(a.el) + 11;
-    let left = a.lone, k = 0;
+    const slots = [];
+    let left = a.lone;
     picked.forEach(ang => {
       const cx = pos[i].x + Math.cos(ang) * dist, cy = pos[i].y + Math.sin(ang) * dist, px = -Math.sin(ang), py = Math.cos(ang);
       const n = left >= 2 ? 2 : 1; left -= n;
-      for (let j = 0; j < n; j++) {
-        const off = n === 2 ? (j ? 4.9 : -4.9) : 0;
-        electrons.push({ x: cx + px * off, y: cy + py * off, origin: a.lo[k++], kind: 'lone', atom: i });
-      }
+      for (let j = 0; j < n; j++) { const off = n === 2 ? (j ? 4.9 : -4.9) : 0; slots.push({ x: cx + px * off, y: cy + py * off, ang }); }
     });
+    // primeiro colócanse os electróns alleos, no oco máis orientado ao seu átomo de orixe
+    const order = a.lo.map((o, k) => ({ o, k })).sort((p, q) => (q.o !== i) - (p.o !== i));
+    const free = slots.slice();
+    for (const { o } of order) {
+      let pick = 0;
+      if (o !== i) {
+        const want = toward(o);
+        let bestD = 9;
+        free.forEach((sl, j) => { const d = Math.abs(Math.atan2(Math.sin(sl.ang - want), Math.cos(sl.ang - want))); if (d < bestD - 1e-6) { bestD = d; pick = j; } });
+      }
+      const sl = free.splice(pick, 1)[0];
+      electrons.push({ x: sl.x, y: sl.y, origin: o, kind: 'lone', atom: i });
+    }
   });
   return { pos, electrons, bondDraw, ionic };
 }
@@ -87,100 +100,178 @@ function startPositions(structure, L) {
   return { start, eStart };
 }
 
+// Debuxa unha escena (átomos + electróns) cunhas posicións dadas, nun grupo <g>.
+function scene(structure, L, atomPos, ePos, opt) {
+  const g = svgEl('g', { class: opt.cls || '' });
+  const { atoms } = structure;
+  const showLines = opt.mode === 'lines' && opt.final;
+  const hi = opt.highlight;
+  // ións: corchetes, carga e liña de atracción entre ións
+  const boxes = [];
+  if (L.ionic && opt.final) {
+    const frags = new Map();
+    atoms.forEach((a, i) => { if (!frags.has(a.frag)) frags.set(a.frag, []); frags.get(a.frag).push(i); });
+    for (const ids of frags.values()) {
+      const q = ids.reduce((n, i) => n + atoms[i].q, 0);
+      if (!q) continue;
+      const pts = [];
+      ids.forEach(i => { const r = radius(atoms[i].el); pts.push([atomPos[i].x - r, atomPos[i].y - r], [atomPos[i].x + r, atomPos[i].y + r]); });
+      L.electrons.forEach((e, k) => { if (ids.includes(e.atom) || (e.bond && ids.includes(e.bond.a))) pts.push([ePos[k].x - DOT, ePos[k].y - DOT], [ePos[k].x + DOT, ePos[k].y + DOT]); });
+      const x0 = Math.min(...pts.map(v => v[0])) - 8, x1 = Math.max(...pts.map(v => v[0])) + 8, y0 = Math.min(...pts.map(v => v[1])) - 8, y1 = Math.max(...pts.map(v => v[1])) + 8;
+      boxes.push({ x0, x1, y0, y1, q, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 });
+      g.append(svgEl('path', { d: `M${x0 + 8} ${y0}H${x0}V${y1}H${x0 + 8}M${x1 - 8} ${y0}H${x1}V${y1}H${x1 - 8}`, class: 'lw-bracket' }));
+      g.append(svgEl('text', { x: x1 + 4, y: y0 + 6, class: 'lw-charge' }, chargeLabel(q)));
+    }
+    // cada catión únese ao anión máis próximo cunha liña discontinua: atracción electrostática (enlace iónico)
+    const edge = (b, dx, dy) => { const tx = dx ? (b.x1 - b.x0) / 2 / Math.abs(dx) : Infinity, ty = dy ? (b.y1 - b.y0) / 2 / Math.abs(dy) : Infinity, k = Math.min(tx, ty); return [b.cx + dx * k, b.cy + dy * k]; };
+    boxes.filter(b => b.q > 0).forEach(c => {
+      const an = boxes.filter(b => b.q < 0).sort((p, q) => Math.hypot(p.cx - c.cx, p.cy - c.cy) - Math.hypot(q.cx - c.cx, q.cy - c.cy))[0];
+      if (!an) return;
+      const dx = an.cx - c.cx, dy = an.cy - c.cy, len = Math.hypot(dx, dy) || 1;
+      const [ax, ay] = edge(c, dx / len, dy / len), [bx, by] = edge(an, -dx / len, -dy / len);
+      if (Math.hypot(bx - ax, by - ay) < 20) return;
+      g.append(svgEl('line', { x1: ax + dx / len * 6, y1: ay + dy / len * 6, x2: bx - dx / len * 6, y2: by - dy / len * 6, class: 'lw-ionic' }));
+      g.append(svgEl('text', { x: (ax + bx) / 2, y: (ay + by) / 2 - 8, class: 'lw-ionic-label' }, opt.ionicLabel));
+    });
+  }
+  if (showLines) {
+    for (const d of L.bondDraw) {
+      const A = atomPos[d.b.a], B = atomPos[d.b.b];
+      const ra = radius(atoms[d.b.a].el) + 4, rb = radius(atoms[d.b.b].el) + 4;
+      for (let k = 0; k < d.b.o; k++) {
+        const off = (k - (d.b.o - 1) / 2) * 8;
+        const dat = d.donor !== null && k === d.b.pairs.findIndex(pr => pr[0] === pr[1]);
+        // enlace coordinado: frecha desde o átomo que pon os dous electróns
+        const fromA = !dat || d.donor === d.b.a;
+        const P = fromA ? A : B, Q = fromA ? B : A, rp = fromA ? ra : rb, rq = fromA ? rb : ra, sx = fromA ? 1 : -1;
+        g.append(svgEl('line', { x1: P.x + sx * d.ux * rp + d.nx * off, y1: P.y + sx * d.uy * rp + d.ny * off, x2: Q.x - sx * d.ux * rq + d.nx * off, y2: Q.y - sx * d.uy * rq + d.ny * off, class: 'lw-bond' + (dat ? ' dative' : ''), 'marker-end': dat ? 'url(#lw-arrow)' : null }));
+      }
+    }
+  }
+  atoms.forEach((a, i) => {
+    const e = elements[a.el], q = atomPos[i];
+    const ga = svgEl('g', { class: 'lw-atom' + (hi && hi !== a.el ? ' dim' : ''), 'data-el': a.el });
+    ga.append(svgEl('circle', { cx: q.x, cy: q.y, r: radius(a.el), fill: e.color, 'fill-opacity': .16, stroke: e.color, 'stroke-width': 2 }));
+    ga.append(svgEl('text', { x: q.x, y: q.y + 6.5, class: 'lw-symbol' }, a.el));
+    if (a.q && !L.ionic && opt.final) ga.append(svgEl('text', { x: q.x + radius(a.el) - 2, y: q.y - radius(a.el) + 4, class: 'lw-formal' }, (Math.abs(a.q) > 1 ? Math.abs(a.q) : '') + (a.q > 0 ? '+' : '−')));
+    g.append(ga);
+  });
+  L.electrons.forEach((el, k) => {
+    if (showLines && el.kind === 'bond') return;
+    const origin = atoms[el.origin];
+    g.append(svgEl('circle', { cx: ePos[k].x, cy: ePos[k].y, r: DOT, fill: elements[origin.el].color, class: 'lw-e' + (hi && hi !== origin.el ? ' dim' : '') }));
+  });
+  return g;
+}
+
+const bbox = (pts, pad) => ({ x0: Math.min(...pts.map(p => p.x)) - pad, x1: Math.max(...pts.map(p => p.x)) + pad, y0: Math.min(...pts.map(p => p.y)) - pad, y1: Math.max(...pts.map(p => p.y)) + pad });
+const shift = (list, dx, dy) => list.map(p => ({ x: p.x + dx, y: p.y + dy }));
+
 export function createLewis(svg) {
   let anim = 0;
-  const state = { structure: null, mode: 'dots', highlight: null };
+  const state = { structure: null, mode: 'dots', highlight: null, view: 'after', labels: { before: 'Antes', after: 'Despois', ionic: 'iónico' } };
 
-  function draw(progress = 1, starts = null) {
-    const { structure } = state;
-    const L = state.L;
-    svg.replaceChildren();
-    const p = ease(progress);
-    const lerp = (a, b) => a + (b - a) * p;
-    const atomPos = L.pos.map((q, i) => (starts ? { x: lerp(starts.start[i].x, q.x), y: lerp(starts.start[i].y, q.y) } : q));
-    const gBonds = svgEl('g', { class: 'bonds' });
-    const showLines = state.mode === 'lines' && progress >= 1;
-    if (showLines) {
-      for (const d of L.bondDraw) {
-        const ra = radius(structure.atoms[d.b.a].el) + 3, rb = radius(structure.atoms[d.b.b].el) + 3;
-        for (let k = 0; k < d.b.o; k++) {
-          const off = (k - (d.b.o - 1) / 2) * 8;
-          gBonds.append(svgEl('line', { x1: d.A.x + d.ux * ra + d.nx * off, y1: d.A.y + d.uy * ra + d.ny * off, x2: d.B.x - d.ux * rb + d.nx * off, y2: d.B.y - d.uy * rb + d.ny * off, class: 'lw-bond' }));
-        }
-      }
-    }
-    svg.append(gBonds);
-    // corchetes dos ións
-    if (L.ionic && progress >= 1) {
-      const frags = new Map();
-      structure.atoms.forEach((a, i) => { if (!frags.has(a.frag)) frags.set(a.frag, []); frags.get(a.frag).push(i); });
-      for (const ids of frags.values()) {
-        const q = ids.reduce((s, i) => s + structure.atoms[i].q, 0);
-        if (!q) continue;
-        const pts = [];
-        ids.forEach(i => { const r = radius(structure.atoms[i].el); pts.push([L.pos[i].x - r, L.pos[i].y - r], [L.pos[i].x + r, L.pos[i].y + r]); });
-        L.electrons.forEach(e => { if (ids.includes(e.atom) || (e.bond && ids.includes(e.bond.a))) pts.push([e.x - DOT, e.y - DOT], [e.x + DOT, e.y + DOT]); });
-        const x0 = Math.min(...pts.map(v => v[0])) - 8, x1 = Math.max(...pts.map(v => v[0])) + 8, y0 = Math.min(...pts.map(v => v[1])) - 8, y1 = Math.max(...pts.map(v => v[1])) + 8;
-        svg.append(svgEl('path', { d: `M${x0 + 8} ${y0}H${x0}V${y1}H${x0 + 8}M${x1 - 8} ${y0}H${x1}V${y1}H${x1 - 8}`, class: 'lw-bracket' }));
-        svg.append(svgEl('text', { x: x1 + 4, y: y0 + 6, class: 'lw-charge' }, chargeLabel(q).replace(/^$/, '')));
-      }
-    }
-    const gAtoms = svgEl('g');
-    structure.atoms.forEach((a, i) => {
-      const e = elements[a.el], q = atomPos[i];
-      const g = svgEl('g', { class: 'lw-atom' + (state.highlight && state.highlight !== a.el ? ' dim' : ''), 'data-el': a.el });
-      g.append(svgEl('circle', { cx: q.x, cy: q.y, r: radius(a.el), fill: e.color, 'fill-opacity': .16, stroke: e.color, 'stroke-width': 2 }));
-      g.append(svgEl('text', { x: q.x, y: q.y + 6.5, class: 'lw-symbol' }, a.el));
-      if (a.q && !L.ionic && progress >= 1) g.append(svgEl('text', { x: q.x + radius(a.el) - 2, y: q.y - radius(a.el) + 4, class: 'lw-formal' }, (Math.abs(a.q) > 1 ? Math.abs(a.q) : '') + (a.q > 0 ? '+' : '−')));
-      gAtoms.append(g);
-    });
-    svg.append(gAtoms);
-    const gE = svgEl('g', { class: 'electrons' });
-    L.electrons.forEach((el, idx) => {
-      if (showLines && el.kind === 'bond') return;
-      const origin = structure.atoms[el.origin];
-      let x = el.x, y = el.y;
-      if (starts) {
-        const delay = Math.min(.35, (idx % 12) * .025);
-        const local = Math.max(0, Math.min(1, (progress - delay) / (1 - delay)));
-        const k = ease(local);
-        x = starts.eStart[idx].x + (el.x - starts.eStart[idx].x) * k;
-        y = starts.eStart[idx].y + (el.y - starts.eStart[idx].y) * k;
-      }
-      gE.append(svgEl('circle', { cx: x, cy: y, r: DOT, fill: elements[origin.el].color, class: 'lw-e' + (state.highlight && state.highlight !== origin.el ? ' dim' : '') }));
-    });
-    svg.append(gE);
+  function defs() {
+    const d = svgEl('defs');
+    const m = svgEl('marker', { id: 'lw-arrow', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' });
+    m.append(svgEl('path', { d: 'M0 0L10 5L0 10z', class: 'lw-arrowhead' }));
+    const m2 = svgEl('marker', { id: 'lw-move', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: 'auto' });
+    m2.append(svgEl('path', { d: 'M0 0L10 5L0 10z', class: 'lw-movehead' }));
+    d.append(m, m2);
+    return d;
   }
+  const finalE = () => state.L.electrons.map(e => ({ x: e.x, y: e.y }));
 
-  function fit() {
-    const L = state.L, pts = [];
-    L.pos.forEach(p => pts.push(p));
-    if (state.starts) state.starts.start.forEach(p => pts.push(p));
-    const pad = 58;
-    const x0 = Math.min(...pts.map(p => p.x)) - pad, x1 = Math.max(...pts.map(p => p.x)) + pad, y0 = Math.min(...pts.map(p => p.y)) - pad, y1 = Math.max(...pts.map(p => p.y)) + pad;
-    const w = Math.max(x1 - x0, 360), h = Math.max(y1 - y0, 220);
-    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
-    const z = state.zoom || 1;
+  function setView(x0, y0, w, h) {
+    const z = state.zoom || 1, cx = x0 + w / 2, cy = y0 + h / 2;
     svg.setAttribute('viewBox', `${cx - w / 2 / z} ${cy - h / 2 / z} ${w / z} ${h / z}`);
   }
 
+  function drawAfter() {
+    const L = state.L;
+    svg.replaceChildren(defs(), scene(state.structure, L, L.pos, finalE(), { final: true, mode: state.mode, highlight: state.highlight, ionicLabel: state.labels.ionic }));
+    const b = bbox([...L.pos, ...L.electrons], 52);
+    const w = Math.max(b.x1 - b.x0, 360), h = Math.max(b.y1 - b.y0, 220);
+    setView((b.x0 + b.x1) / 2 - w / 2, (b.y0 + b.y1) / 2 - h / 2, w, h);
+  }
+
+  // Antes e despois, quietos e lado a lado
+  function drawCompare() {
+    const L = state.L, S0 = state.starts, st = state.structure;
+    const bA = bbox([...S0.start, ...S0.eStart], 34), bB = bbox([...L.pos, ...L.electrons], 34);
+    const wA = bA.x1 - bA.x0, hA = bA.y1 - bA.y0, wB = bB.x1 - bB.x0, hB = bB.y1 - bB.y0, gap = 90;
+    // lado a lado ou un enriba do outro: o que deixe as figuras máis grandes no escenario
+    const box = svg.getBoundingClientRect(), sw = box.width || 800, sh = box.height || 380;
+    const side = { W: wA + gap + wB, H: Math.max(hA, hB) + 40 }, stack = { W: Math.max(wA, wB), H: hA + hB + 40 + 70 };
+    const vertical = Math.min(sw / stack.W, sh / stack.H) > Math.min(sw / side.W, sh / side.H) * 1.15;
+    let dxA, dyA, dxB, dyB, labA, labB, arrow, W, H;
+    if (!vertical) {
+      const hgt = Math.max(hA, hB);
+      dxA = -bA.x0; dyA = -bA.y0 + (hgt - hA) / 2 + 40; dxB = wA + gap - bB.x0; dyB = -bB.y0 + (hgt - hB) / 2 + 40;
+      labA = [wA / 2, 22]; labB = [wA + gap + wB / 2, 22];
+      arrow = `M${wA + 14} ${40 + hgt / 2}H${wA + gap - 14}`; W = side.W; H = hgt + 60;
+    } else {
+      const wid = Math.max(wA, wB);
+      dxA = -bA.x0 + (wid - wA) / 2; dyA = -bA.y0 + 30; dxB = -bB.x0 + (wid - wB) / 2; dyB = -bB.y0 + 30 + hA + 70;
+      labA = [wid / 2, 18]; labB = [wid / 2, 30 + hA + 58];
+      arrow = `M${wid / 2} ${30 + hA + 4}V${30 + hA + 40}`; W = wid; H = hA + hB + 110;
+    }
+    const posA = shift(S0.start, dxA, dyA), eA = shift(S0.eStart, dxA, dyA);
+    const posB = shift(L.pos, dxB, dyB), eB = shift(finalE(), dxB, dyB);
+    svg.replaceChildren(defs());
+    svg.append(scene(st, L, posA, eA, { final: false, mode: 'dots', highlight: state.highlight, cls: 'lw-before' }));
+    // frechas: cada electrón que cambia de átomo (ións) indica a onde vai
+    if (L.ionic) {
+      L.electrons.forEach((e, k) => {
+        if (e.kind !== 'lone' || e.origin === e.atom) return;
+        const tx = posA[e.atom].x + (L.electrons[k].x - L.pos[e.atom].x), ty = posA[e.atom].y + (L.electrons[k].y - L.pos[e.atom].y);
+        const sx = eA[k].x, sy = eA[k].y, mx = (sx + tx) / 2, my = Math.min(sy, ty) - 46;
+        const d = Math.hypot(tx - sx, ty - sy) || 1;
+        svg.append(svgEl('path', { d: `M${sx} ${sy - 7} Q${mx} ${my} ${tx - (tx - sx) / d * 7} ${ty - 9}`, class: 'lw-move', 'marker-end': 'url(#lw-move)', stroke: elements[st.atoms[e.origin].el].color }));
+      });
+    }
+    svg.append(scene(st, L, posB, eB, { final: true, mode: state.mode, highlight: state.highlight, ionicLabel: state.labels.ionic }));
+    svg.append(svgEl('text', { x: labA[0], y: labA[1], class: 'lw-stage-label' }, state.labels.before));
+    svg.append(svgEl('text', { x: labB[0], y: labB[1], class: 'lw-stage-label' }, state.labels.after));
+    svg.append(svgEl('path', { d: arrow, class: 'lw-step', 'marker-end': 'url(#lw-arrow)' }));
+    const w = Math.max(W, 420), h = Math.max(H, 220);
+    setView(W / 2 - w / 2, H / 2 - h / 2, w, h);
+  }
+
+  function drawFrame(progress) {
+    const L = state.L, S0 = state.starts;
+    const p = ease(progress), lerp = (a, b, k) => a + (b - a) * k;
+    const pos = L.pos.map((q, i) => ({ x: lerp(S0.start[i].x, q.x, p), y: lerp(S0.start[i].y, q.y, p) }));
+    const eP = L.electrons.map((e, idx) => {
+      const delay = Math.min(.35, (idx % 12) * .025), k = ease(Math.max(0, Math.min(1, (progress - delay) / (1 - delay))));
+      return { x: lerp(S0.eStart[idx].x, e.x, k), y: lerp(S0.eStart[idx].y, e.y, k) };
+    });
+    svg.replaceChildren(defs(), scene(state.structure, L, pos, eP, { final: progress >= 1, mode: state.mode, highlight: state.highlight, ionicLabel: state.labels.ionic }));
+    const b = bbox([...S0.start, ...S0.eStart, ...L.pos], 52);
+    const w = Math.max(b.x1 - b.x0, 360), h = Math.max(b.y1 - b.y0, 220);
+    setView((b.x0 + b.x1) / 2 - w / 2, (b.y0 + b.y1) / 2 - h / 2, w, h);
+  }
+
+  const redraw = () => { cancelAnimationFrame(anim); if (!state.L) return; if (state.view === 'compare') drawCompare(); else drawAfter(); };
+
   return {
-    set(structure) { cancelAnimationFrame(anim); state.structure = structure; state.L = layout(structure); state.starts = startPositions(structure, state.L); fit(); draw(1); },
-    mode(m) { state.mode = m; draw(1); },
-    zoom(z) { state.zoom = z; fit(); },
-    highlight(el) { state.highlight = el; draw(1); },
+    set(structure) { state.structure = structure; state.L = layout(structure); state.starts = startPositions(structure, state.L); redraw(); },
+    mode(m) { state.mode = m; redraw(); },
+    view(v) { state.view = v; redraw(); },
+    labels(l) { Object.assign(state.labels, l); redraw(); },
+    zoom(z) { state.zoom = z; redraw(); },
+    highlight(el) { state.highlight = el; redraw(); },
     animate(onDone) {
       cancelAnimationFrame(anim);
-      const t0 = performance.now(), dur = 2600, hold = 500;
+      const t0 = performance.now(), dur = 2600, hold = 700;
       const step = now => {
-        const t = now - t0;
-        const pr = t < hold ? 0 : Math.min(1, (t - hold) / dur);
-        draw(pr, state.starts);
-        if (pr < 1) anim = requestAnimationFrame(step); else onDone?.();
+        const t = now - t0, pr = t < hold ? 0 : Math.min(1, (t - hold) / dur);
+        drawFrame(pr);
+        if (pr < 1) anim = requestAnimationFrame(step); else { onDone?.(); redraw(); }
       };
       anim = requestAnimationFrame(step);
     },
-    stop() { cancelAnimationFrame(anim); draw(1); },
+    stop: redraw,
     layout: () => state.L,
   };
 }

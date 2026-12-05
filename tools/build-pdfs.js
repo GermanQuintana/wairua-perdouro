@@ -26,11 +26,15 @@ if (solutions && !password) throw new Error('Falta PDF_PASSWORD');
     await p.waitForLoadState('networkidle');
     await p.evaluate(() => document.fonts.ready);
     await p.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
+    // aviso se a última páxina queda só co pé
+    const last = execFileSync('python3', ['-I', '-c', 'import sys\nfrom pypdf import PdfReader\nprint(PdfReader(sys.argv[1]).pages[-1].extract_text())', out]).toString();
+    if (last.trim().split('\n').length < 3) console.warn('⚠ última páxina case baleira:', path.relative(root, out));
     await p.close();
     console.log('✓', path.relative(root, out));
   }
   for (const lang of ['gl', 'es']) {
     await pdf('formulacion-chuleta', lang, path.join(root, `descargas/formulacion-chuleta-${lang}.pdf`));
+    await pdf('trigonometria-chuleta', lang, path.join(root, `descargas/trigonometria-chuleta-${lang}.pdf`));
     await pdf('marea', lang, path.join(root, `descargas/marea-tarefa-${lang}.pdf`));
     for (const t of tasks) {
       await pdf(t, lang, path.join(root, `descargas/${t}-tarefa-${lang}.pdf`));

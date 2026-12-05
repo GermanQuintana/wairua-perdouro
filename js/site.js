@@ -1,122 +1,15 @@
-import { filters, resources } from '../data/catalog.js';
-
-const copy = {
-  skip: ['Saltar ao contido', 'Saltar al contenido'],
-  classroom: ['Aula', 'Aula'],
-  community: ['Comunidade', 'Comunidad'],
-  project: ['Proxecto', 'Proyecto'],
-  navigation: ['Navegación principal', 'Navegación principal'],
-  eyebrow: ['Aula aberta · Burela', 'Aula abierta · Burela'],
-  hero: ['Da curiosidade\nao descubrimento.', 'De la curiosidad\nal descubrimiento.'],
-  subtitle: ['Explora a ciencia, a tecnoloxía e a intelixencia artificial en ESO, Bacharelato e FP.', 'Explora la ciencia, la tecnología y la inteligencia artificial en ESO, Bachillerato y FP.'],
-  start: ['Comezar ↓', 'Comenzar ↓'],
-  dismiss: ['Saltar a introdución', 'Saltar la introducción'],
-  search: ['Buscar recursos', 'Buscar recursos'],
-  level: ['Nivel', 'Nivel'],
-  subject: ['Materia', 'Materia'],
-  difficulty: ['Dificultade', 'Dificultad'],
-  duration: ['Duración', 'Duración'],
-  mode: ['Modalidade', 'Modalidad'],
-  teachers: ['Docentes', 'Docentes'],
-  teacherCopy: ['Guías e materiais de aula en preparación.', 'Guías y materiales de aula en preparación.'],
-  families: ['Familias', 'Familias'],
-  familyCopy: ['Propostas para acompañar a aprendizaxe na casa en preparación.', 'Propuestas para acompañar el aprendizaje en casa en preparación.'],
-  news: ['Novidades', 'Novedades'],
-  newsCopy: ['As novidades do proxecto aparecerán aquí.', 'Las novedades del proyecto aparecerán aquí.'],
-  projectCopy: ['WAIRUA × PERDOURO é unha aula dixital aberta e gratuíta, sen rexistro.', 'WAIRUA × PERDOURO es un aula digital abierta y gratuita, sin registro.'],
-  spot: ['O explorador.', 'El explorador.'],
-  neko: ['O investigador.', 'El investigador.'],
-  sofia: ['Unha compañeira ficticia de aprendizaxe.', 'Una compañera ficticia de aprendizaje.'],
-  privacy: ['Privacidade', 'Privacidad'],
-  privacyCopy: ['Esta versión non usa contas, publicidade, analítica nin gardado de preferencias. Os recursos cárganse desde o mesmo sitio.', 'Esta versión no usa cuentas, publicidad, analítica ni guardado de preferencias. Los recursos se cargan desde el mismo sitio.'],
+const text = {
+ skip:['Saltar ao contido','Saltar al contenido'],explore:['Explorar','Explorar'],project:['O proxecto','El proyecto'],legal:['Información legal','Información legal'],privacy:['Privacidade','Privacidad'],eyebrow:['Burela · Ciencia para descubrir','Burela · Ciencia para descubrir'],hero:['Unha pregunta pode\ncambialo todo.','Una pregunta puede\ncambiarlo todo.'],heroText:['Aprende con historias, ilustracións, experimentos e retos para pensar por ti mesmo.','Aprende con historias, ilustraciones, experimentos y retos para pensar por ti mismo.'],begin:['Comezar →','Empezar →'],skipIntro:['Saltar introdución','Saltar introducción'],choose:['O teu camiño','Tu camino'],who:['Quen es?','¿Quién eres?'],student:['Son alumno/a','Soy alumno/a'],teacher:['Son docente','Soy docente'],family:['Son familia','Soy familia'],studentHint:['Explorar e practicar','Explorar y practicar'],teacherHint:['Preparar unha clase','Preparar una clase'],familyHint:['Aprender na casa','Aprender en casa'],course:['Escolle curso','Elige curso'],subject:['Materia','Materia'],chemistry:['Química','Química'],others:['Outras materias','Otras materias'],guide:['Acompáñante','Te acompañan'],friends:['Tres formas de mirar','Tres formas de mirar'],spot:['Explora o que hai arredor e fai a primeira pregunta.','Explora lo que hay alrededor y plantea la primera pregunta.'],neko:['Observa os detalles, busca patróns e contrasta ideas.','Observa los detalles, busca patrones y contrasta ideas.'],sofia:['Axúdache a explicar o aprendido coas túas palabras.','Te ayuda a explicar lo aprendido con tus palabras.'],projectTitle:['Aprender tamén fóra da pantalla','Aprender también fuera de la pantalla'],projectBody:['Este proxecto educativo de WAIRUA parte de Burela e da curiosidade do alumnado. Combina explicacións visuais, actividades interactivas e exercicios imprimibles para explorar a ciencia, a tecnoloxía e a IA. As solucións están separadas para deixar espazo a pensar, probar e equivocarse. O acceso é público, gratuíto e sen rexistro.','Este proyecto educativo de WAIRUA parte de Burela y de la curiosidad del alumnado. Combina explicaciones visuales, actividades interactivas y ejercicios imprimibles para explorar la ciencia, la tecnología y la IA. Las soluciones están separadas para dejar espacio a pensar, probar y equivocarse. El acceso es público, gratuito y sin registro.'],projectStatus:['O proxecto está en construción. O primeiro exemplo interactivo é formulación de 1.º de Bacharelato. Os demais cursos e materias irán incorporando contidos.','El proyecto está en construcción. El primer ejemplo interactivo es formulación de 1.º de Bachillerato. Los demás cursos y materias irán incorporando contenidos.'],footer:['Un proxecto de WAIRUA. Burela, Galicia.','Un proyecto de WAIRUA. Burela, Galicia.']
 };
-
-const form = document.querySelector('.filters');
-const catalog = document.querySelector('#catalog');
-const count = document.querySelector('#count');
-const languageButtons = document.querySelectorAll('[data-lang]');
-const normalize = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-let language = 'gl';
-
-function renderCatalog() {
-  const index = Number(language === 'es');
-  const query = normalize(form.elements.query.value.trim());
-  const shown = resources.filter(resource => {
-    const matchesText = normalize([resource.title[index], resource.description?.[index]].join(' ')).includes(query);
-    return matchesText && Object.keys(filters).every(key => {
-      const selected = form.elements[key].value;
-      return !selected || [resource[key]].flat().includes(selected);
-    });
-  });
-  catalog.replaceChildren();
-  const available = shown.filter(resource => resource.href).length;
-  count.textContent = index ? `${available} disponibles · ${shown.length - available} en preparación` : `${available} dispoñibles · ${shown.length - available} en preparación`;
-  for (const resource of shown) {
-    const card = document.createElement('article');
-    const title = document.createElement('h3');
-    const description = document.createElement('p');
-    card.className = 'card';
-    title.textContent = resource.title[index];
-    description.textContent = resource.description?.[index] ?? 'En preparación';
-    card.append(title, description);
-    if (resource.href) {
-      const activity = document.createElement('a');
-      const solutions = document.createElement('a');
-      activity.href = `${resource.href}?lang=${language}`;
-      activity.textContent = 'Abrir ficha';
-      solutions.href = `${resource.solutions}?lang=${language}`;
-      solutions.textContent = index ? 'Soluciones' : 'Solucións';
-      card.append(activity, document.createTextNode(' · '), solutions);
-    }
-    catalog.append(card);
-  }
+const courses={eso1:['1.º ESO','1.º ESO'],eso2:['2.º ESO','2.º ESO'],eso3:['3.º ESO','3.º ESO'],eso4:['4.º ESO','4.º ESO'],bach1:['1.º Bacharelato','1.º Bachillerato'],bach2:['2.º Bacharelato','2.º Bachillerato'],fp:['FP','FP']};
+let language=new URLSearchParams(location.search).get('lang')==='es'?'es':'gl';let role=null,course=null,subject='chemistry';
+const localized=pair=>pair[Number(language==='es')];
+function draw(){document.documentElement.lang=language;document.querySelectorAll('[data-i18n]').forEach(node=>node.textContent=localized(text[node.dataset.i18n]));document.querySelectorAll('[data-lang]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.lang===language)));document.querySelectorAll('a[href^="legal.html"]').forEach(node=>{const hash=new URL(node.href).hash;node.href='legal.html?lang='+language+hash});document.querySelectorAll('[data-role]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.role===role)));
+ const list=document.querySelector('#courses');list.replaceChildren();for(const [key,label] of Object.entries(courses)){const button=document.createElement('button');button.type='button';button.className='pill';button.dataset.course=key;button.setAttribute('aria-pressed',String(course===key));button.textContent=localized(label);list.append(button)}
+ document.querySelector('#path').hidden=!role;document.querySelector('#path-intro').textContent=role==='student'?localized(['Escolle o teu curso e logo unha materia.','Elige tu curso y después una materia.']):role==='teacher'?localized(['Escolle o curso para atopar recursos de aula.','Elige el curso para encontrar recursos de aula.']):localized(['Escolle o curso para explorar actividades na casa.','Elige el curso para explorar actividades en casa.']);document.querySelector('#subjects').hidden=!course;document.querySelectorAll('[data-subject]').forEach(node=>node.setAttribute('aria-pressed',String(node.dataset.subject===subject)));
+ const result=document.querySelector('#resources');result.replaceChildren();if(!course)return;
+ const card=document.createElement('article');card.className='card resource';const title=document.createElement('h4');const detail=document.createElement('p');card.append(title,detail);
+ if(course==='bach1'&&subject==='chemistry'){title.textContent=localized(['Formulación orgánica e inorgánica','Formulación orgánica e inorgánica']);detail.textContent=localized(['Infografía animada, exemplos paso a paso, reto interactivo e fichas imprimibles.','Infografía animada, ejemplos paso a paso, reto interactivo y fichas imprimibles.']);const link=document.createElement('a');link.className='primary';link.href='alumnado/formulacion.html?lang='+language;link.textContent=localized(['Abrir a lección →','Abrir la lección →']);card.append(link)}else{title.textContent=localized(['Próximamente','Próximamente']);detail.textContent=localized(['Estamos preparando esta materia e curso.','Estamos preparando esta materia y curso.'])}result.append(card);
 }
-
-function setLanguage(selected) {
-  language = selected;
-  document.documentElement.lang = selected;
-  const index = Number(selected === 'es');
-  document.querySelectorAll('[data-t]').forEach(node => {
-    node.textContent = copy[node.dataset.t][index];
-  });
-  document.querySelectorAll('[data-label]').forEach(node => {
-    node.setAttribute('aria-label', copy[node.dataset.label][index]);
-  });
-  languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
-  for (const [name, choices] of Object.entries(filters)) {
-    const select = form.elements[name];
-    const current = select.value;
-    select.replaceChildren(new Option(index ? 'Cualquiera' : 'Calquera', ''));
-    for (const [value, labels] of Object.entries(choices)) {
-      select.add(new Option(labels[index], value));
-    }
-    select.value = current;
-  }
-  renderCatalog();
-}
-
-languageButtons.forEach(button => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
-form.addEventListener('input', renderCatalog);
-form.addEventListener('submit', event => event.preventDefault());
-setLanguage(new URLSearchParams(location.search).get('lang') === 'es' ? 'es' : 'gl');
-
-const intro = document.querySelector('.intro');
-const dismiss = document.querySelector('.dismiss');
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-let introTimer;
-
-function closeIntro() {
-  clearTimeout(introTimer);
-  intro.hidden = true;
-  if (document.activeElement === dismiss) document.querySelector('.primary').focus();
-  dismiss.hidden = true;
-}
-
-if (!motion.matches && !location.hash) {
-  intro.hidden = false;
-  dismiss.hidden = false;
-  introTimer = setTimeout(closeIntro, 4000);
-}
-dismiss.addEventListener('click', closeIntro);
-window.addEventListener('hashchange', closeIntro);
-motion.addEventListener('change', closeIntro);
+document.querySelectorAll('[data-lang]').forEach(node=>node.addEventListener('click',()=>{language=node.dataset.lang;draw()}));document.querySelectorAll('[data-role]').forEach(node=>node.addEventListener('click',()=>{role=node.dataset.role;course=null;draw()}));document.querySelector('#courses').addEventListener('click',event=>{const target=event.target.closest('[data-course]');if(target){course=target.dataset.course;draw()}});document.querySelectorAll('[data-subject]').forEach(node=>node.addEventListener('click',()=>{subject=node.dataset.subject;draw()}));draw();
+const intro=document.querySelector('.intro'),dismiss=document.querySelector('.dismiss');let timer;function close(){clearTimeout(timer);intro.hidden=true;dismiss.hidden=true}if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){intro.hidden=false;dismiss.hidden=false;timer=setTimeout(close,3800)}dismiss.addEventListener('click',close);window.addEventListener('hashchange',close);

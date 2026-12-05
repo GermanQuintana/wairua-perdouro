@@ -11,7 +11,7 @@ export const resources = [
     title: ['As pegadas da marea', 'Las huellas de la marea'],
     description: ['Formula unha hipótese, deseña unha mostraxe e analiza o efecto dos teus datos. Impresión: 2 min. Traballo sen pantalla: 25 min.', 'Formula una hipótesis, diseña un muestreo y analiza el efecto de tus datos. Impresión: 2 min. Trabajo sin pantalla: 25 min.'],
     level: ['eso', 'bach', 'fp'], subject: 'science', difficulty: 'intro', duration: 'short',
-    mode: 'offline', href: 'descargas/marea.html', solutions: 'descargas/marea-solucions.html',
+    mode: 'offline', href: 'descargas/marea.html',
   },
   ...[
     ['Vídeos', 'Vídeos'],

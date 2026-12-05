@@ -1,4 +1,4 @@
-import {createChemistryVisualizer} from './chemistry-viz.js?v=chem-atlas-2';
+import {createChemistryVisualizer} from './chemistry-viz.js?v=chem-atlas-3';
 const I=(f,gl,es,plus,minus,nPlus,nMinus)=>({f,n:[gl,es],ions:[plus,minus,nPlus,nMinus]});
 const M=(f,gl,es,groups,orders=[],branch=null)=>({f,n:[gl,es],groups,orders,branch});
 const P=(f,gl,es,parts)=>({f,n:[gl,es],parts});

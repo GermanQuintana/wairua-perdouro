@@ -1,67 +1,280 @@
-import {createChemistryVisualizer} from './chemistry-viz.js?v=chem-atlas-6';
-const I=(f,gl,es,plus,minus,nPlus,nMinus)=>({f,n:[gl,es],ions:[plus,minus,nPlus,nMinus]});
-const M=(f,gl,es,groups,orders=[],branch=null)=>({f,n:[gl,es],groups,orders,branch});
-const P=(f,gl,es,parts)=>({f,n:[gl,es],parts});
-const families={
- inorganic:[
- {name:['Óxidos metálicos','Óxidos metálicos'],rule:['Metal + osíxeno. Equilibra a carga do metal coa do ión óxido O²⁻; algúns metais admiten varios números de oxidación.','Metal + oxígeno. Equilibra la carga del metal con la del ion óxido O²⁻; algunos metales admiten varios números de oxidación.'],examples:[I('Na₂O','Óxido de sodio','Óxido de sodio','Na⁺','O²⁻',2,1),I('CaO','Óxido de calcio','Óxido de calcio','Ca²⁺','O²⁻',1,1),I('Fe₂O₃','Óxido de ferro(III)','Óxido de hierro(III)','Fe³⁺','O²⁻',2,3)]},
- {name:['Óxidos non metálicos','Óxidos no metálicos'],rule:['Os non metais comparten electróns co osíxeno. Os prefixos di-, tri-... indican cantos átomos aparecen. O esquema mostra conectividade, non a forma espacial.','Los no metales comparten electrones con el oxígeno. Los prefijos di-, tri-... indican cuántos átomos aparecen. El esquema muestra conectividad, no la forma espacial.'],examples:[M('CO₂','Dióxido de carbono','Dióxido de carbono',['O','C','O'],[2,2]),M('SO₂','Dióxido de xofre','Dióxido de azufre',['O','S','O'],[2,2]),M('SO₃','Trióxido de xofre','Trióxido de azufre',['O','S','O'],[2,2],{at:1,label:'O',order:2})]},
- {name:['Hidruros metálicos','Hidruros metálicos'],rule:['Nestes exemplos, o hidróxeno actúa formalmente como H⁻ e compénsase coa carga do metal.','En estos ejemplos, el hidrógeno actúa formalmente como H⁻ y se compensa con la carga del metal.'],examples:[I('NaH','Hidruro de sodio','Hidruro de sodio','Na⁺','H⁻',1,1),I('CaH₂','Hidruro de calcio','Hidruro de calcio','Ca²⁺','H⁻',1,2),I('LiH','Hidruro de litio','Hidruro de litio','Li⁺','H⁻',1,1)]},
- {name:['Hidróxidos','Hidróxidos'],rule:['O ión hidróxido OH⁻ permanece como grupo. Se se repite, usamos parénteses: Ca(OH)₂.','El ion hidróxido OH⁻ permanece como grupo. Si se repite, usamos paréntesis: Ca(OH)₂.'],examples:[I('NaOH','Hidróxido de sodio','Hidróxido de sodio','Na⁺','OH⁻',1,1),I('Ca(OH)₂','Hidróxido de calcio','Hidróxido de calcio','Ca²⁺','OH⁻',1,2),I('Al(OH)₃','Hidróxido de aluminio','Hidróxido de aluminio','Al³⁺','OH⁻',1,3)]},
- {name:['Ácidos hidrácidos','Ácidos hidrácidos'],rule:['Hidróxeno + non metal, sen osíxeno. O nome de ácido emprégase para a disolución acuosa; o composto puro ten outro nome.','Hidrógeno + no metal, sin oxígeno. El nombre de ácido se usa para la disolución acuosa; el compuesto puro tiene otro nombre.'],examples:[M('HCl(aq)','Ácido clorhídrico','Ácido clorhídrico',['H','Cl'],[1]),M('HBr(aq)','Ácido bromhídrico','Ácido bromhídrico',['H','Br'],[1]),M('H₂S(aq)','Ácido sulfhídrico','Ácido sulfhídrico',['H','S','H'],[1,1])]},
- {name:['Oxoácidos','Oxoácidos'],rule:['Conteñen H, O e outro elemento central. Compara os átomos e a familia do anión resultante; aquí a figura resume composición, non enlaces individuais.','Contienen H, O y otro elemento central. Compara los átomos y la familia del anión resultante; aquí la figura resume composición, no enlaces individuales.'],examples:[P('HNO₃','Ácido nítrico','Ácido nítrico',['H','N','O₃']),P('H₂SO₄','Ácido sulfúrico','Ácido sulfúrico',['H₂','S','O₄']),P('H₂CO₃','Ácido carbónico','Ácido carbónico',['H₂','C','O₃'])]},
- {name:['Sales binarias','Sales binarias'],rule:['Un catión metálico e un anión sen osíxeno forman unha proporción eléctrica neutra. A fórmula indica a relación mínima de ións.','Un catión metálico y un anión sin oxígeno forman una proporción eléctrica neutra. La fórmula indica la relación mínima de iones.'],examples:[I('NaCl','Cloruro de sodio','Cloruro de sodio','Na⁺','Cl⁻',1,1),I('CaCl₂','Cloruro de calcio','Cloruro de calcio','Ca²⁺','Cl⁻',1,2),I('FeCl₃','Cloruro de ferro(III)','Cloruro de hierro(III)','Fe³⁺','Cl⁻',1,3)]},
- {name:['Oxisales','Oxisales'],rule:['Combinan un catión cun oxoanión como sulfato, carbonato ou nitrato. Conserva xunto o ión poliatómico.','Combinan un catión con un oxoanión como sulfato, carbonato o nitrato. Mantén unido el ion poliatómico.'],examples:[I('Na₂SO₄','Sulfato de sodio','Sulfato de sodio','Na⁺','SO₄²⁻',2,1),I('CaCO₃','Carbonato de calcio','Carbonato de calcio','Ca²⁺','CO₃²⁻',1,1),I('KNO₃','Nitrato de potasio','Nitrato de potasio','K⁺','NO₃⁻',1,1)]}
- ],
- organic:[
- {name:['Alcanos','Alcanos'],rule:['Cadeas de carbono con enlaces C–C simples. O sufixo -ano indica saturación; met-, et-, prop- contan carbonos.','Cadenas de carbono con enlaces C–C simples. El sufijo -ano indica saturación; met-, et-, prop- cuentan carbonos.'],examples:[M('CH₄','Metano','Metano',['CH₄']),M('CH₃–CH₃','Etano','Etano',['CH₃','CH₃'],[1]),M('CH₃–CH₂–CH₃','Propano','Propano',['CH₃','CH₂','CH₃'],[1,1])]},
- {name:['Alquenos','Alquenos'],rule:['Un enlace dobre C=C comparte dous pares de electróns. O sufixo -eno e, se cómpre, un número localizan ese enlace.','Un enlace doble C=C comparte dos pares de electrones. El sufijo -eno y, si hace falta, un número localizan ese enlace.'],examples:[M('CH₂=CH₂','Eteno','Eteno',['CH₂','CH₂'],[2]),M('CH₂=CH–CH₃','Propeno','Propeno',['CH₂','CH','CH₃'],[2,1]),M('CH₂=CH–CH₂–CH₃','But-1-eno','But-1-eno',['CH₂','CH','CH₂','CH₃'],[2,1,1])]},
- {name:['Alquinos','Alquinos'],rule:['Un enlace triplo C≡C comparte tres pares de electróns. Recoñécese polo sufixo -ino.','Un enlace triple C≡C comparte tres pares de electrones. Se reconoce por el sufijo -ino.'],examples:[M('HC≡CH','Etino','Etino',['CH','CH'],[3]),M('HC≡C–CH₃','Propino','Propino',['CH','C','CH₃'],[3,1]),M('HC≡C–CH₂–CH₃','But-1-ino','But-1-ino',['CH','C','CH₂','CH₃'],[3,1,1])]},
- {name:['Alcohois','Alcoholes'],rule:['O grupo hidroxilo –OH está unido a carbono. O sufixo -ol identifica o alcohol e o número indica a súa posición cando é necesario.','El grupo hidroxilo –OH está unido a carbono. El sufijo -ol identifica el alcohol y el número indica su posición cuando hace falta.'],examples:[M('CH₃OH','Metanol','Metanol',['CH₃','OH'],[1]),M('CH₃–CH₂–OH','Etanol','Etanol',['CH₃','CH₂','OH'],[1,1]),M('CH₃–CH₂–CH₂–OH','Propan-1-ol','Propan-1-ol',['CH₃','CH₂','CH₂','OH'],[1,1,1])]},
- {name:['Aldehidos','Aldehídos'],rule:['O grupo terminal –CHO ten un carbono unido por enlace dobre a O e por enlace simple a H. O nome remata en -al.','El grupo terminal –CHO tiene un carbono unido por enlace doble a O y por enlace simple a H. El nombre termina en -al.'],examples:[M('H–CHO','Metanal','Metanal',['H','C','H'],[1,1],{at:1,label:'O',order:2}),M('CH₃–CHO','Etanal','Etanal',['CH₃','C','H'],[1,1],{at:1,label:'O',order:2}),M('CH₃–CH₂–CHO','Propanal','Propanal',['CH₃','CH₂','C','H'],[1,1,1],{at:2,label:'O',order:2})]},
- {name:['Cetonas','Cetonas'],rule:['O grupo carbonilo C=O está no interior da cadea e unido a dous carbonos. O nome remata en -ona. Compara coa posición terminal dos aldehidos.','El grupo carbonilo C=O está en el interior de la cadena y unido a dos carbonos. El nombre termina en -ona. Compáralo con la posición terminal de los aldehídos.'],examples:[M('CH₃–CO–CH₃','Propanona','Propanona',['CH₃','C','CH₃'],[1,1],{at:1,label:'O',order:2}),M('CH₃–CO–CH₂–CH₃','Butan-2-ona','Butan-2-ona',['CH₃','C','CH₂','CH₃'],[1,1,1],{at:1,label:'O',order:2}),M('CH₃–CO–CH₂–CH₂–CH₃','Pentan-2-ona','Pentan-2-ona',['CH₃','C','CH₂','CH₂','CH₃'],[1,1,1,1],{at:1,label:'O',order:2})]},
- {name:['Ácidos carboxílicos','Ácidos carboxílicos'],rule:['O grupo terminal –COOH combina carbonilo C=O e hidroxilo –OH. Nome: ácido + raíz + -oico.','El grupo terminal –COOH combina carbonilo C=O e hidroxilo –OH. Nombre: ácido + raíz + -oico.'],examples:[M('H–COOH','Ácido metanoico','Ácido metanoico',['H','C','OH'],[1,1],{at:1,label:'O',order:2}),M('CH₃–COOH','Ácido etanoico','Ácido etanoico',['CH₃','C','OH'],[1,1],{at:1,label:'O',order:2}),M('CH₃–CH₂–COOH','Ácido propanoico','Ácido propanoico',['CH₃','CH₂','C','OH'],[1,1,1],{at:2,label:'O',order:2})]},
- {name:['Ésteres','Ésteres'],rule:['O grupo –C(=O)–O– enlaza dúas partes carbonadas. O nome indica primeiro a parte ácida como -oato e despois o grupo unido ao osíxeno.','El grupo –C(=O)–O– enlaza dos partes carbonadas. El nombre indica primero la parte ácida como -oato y después el grupo unido al oxígeno.'],examples:[M('CH₃–COO–CH₃','Etanoato de metilo','Etanoato de metilo',['CH₃','C','O','CH₃'],[1,1,1],{at:1,label:'O',order:2}),M('CH₃–COO–CH₂–CH₃','Etanoato de etilo','Etanoato de etilo',['CH₃','C','O','CH₂','CH₃'],[1,1,1,1],{at:1,label:'O',order:2}),M('CH₃–CH₂–COO–CH₃','Propanoato de metilo','Propanoato de metilo',['CH₃','CH₂','C','O','CH₃'],[1,1,1,1],{at:2,label:'O',order:2})]},
- {name:['Aminas','Aminas'],rule:['O grupo amino –NH₂ une nitróxeno á cadea carbonada. Identifica primeiro o grupo e logo a lonxitude e posición da cadea.','El grupo amino –NH₂ une nitrógeno a la cadena carbonada. Identifica primero el grupo y luego la longitud y posición de la cadena.'],examples:[M('CH₃–NH₂','Metilamina','Metilamina',['CH₃','NH₂'],[1]),M('CH₃–CH₂–NH₂','Etilamina','Etilamina',['CH₃','CH₂','NH₂'],[1,1]),M('CH₃–CH₂–CH₂–NH₂','Propan-1-amina','Propan-1-amina',['CH₃','CH₂','CH₂','NH₂'],[1,1,1])]}
- ]};
-const copy={skip:['Saltar ao contido','Saltar al contenido'],back:['Volver á aula','Volver al aula'],level:['1.º Bacharelato · Química','1.º Bachillerato · Química'],title:['Atlas de formulación','Atlas de formulación'],lead:['Unha fórmula é unha historia de átomos. Descobre as familias, compara estruturas e xira os modelos para entender como se unen.','Una fórmula es una historia de átomos. Descubre las familias, compara estructuras y gira los modelos para entender cómo se unen.'],inorganic:['Inorgánica','Inorgánica'],organic:['Orgánica','Orgánica'],families:['Familias de compostos','Familias de compuestos'],familiesIntro:['Escolle unha familia e logo un dos seus exemplos.','Elige una familia y después uno de sus ejemplos.'],challenge:['Xoga a recoñecelos','Juega a reconocerlos'],challengeIntro:['Elixe a fórmula que corresponde ao nome. Podes cambiar de familia para practicar máis.','Elige la fórmula que corresponde al nombre. Puedes cambiar de familia para practicar más.'],next:['Outro reto →','Otro reto →'],offlineTitle:['Agora, sen pantalla','Ahora, sin pantalla'],offline:['Descarga o caderno de exercicios e resolve en papel. As solucións están no PDF con clave para familias e docentes.','Descarga el cuaderno de ejercicios y resuelve en papel. Las soluciones están en el PDF con clave para familias y docentes.'],time:['Tempo dixital: 15 min · Tempo en papel: 30 min','Tiempo digital: 15 min · Tiempo en papel: 30 min'],download:['Descargar exercicios','Descargar ejercicios'],cheatPdf:['Chuleta visual · PDF','Chuleta visual · PDF'],cheatPng:['Chuleta visual · imaxe','Chuleta visual · imagen'],fit:['Axustar','Ajustar'],expand:['Despregao ↗','Ampliar ↗'],collapse:['Pechar ↙','Cerrar ↙'],zoomIn:['Ampliar o modelo','Ampliar el modelo'],zoomOut:['Reducir o modelo','Reducir el modelo'],legal:['Información legal','Información legal']};
+import { setupPage, render, onChange, t, state, el, svgEl, reducedMotion } from './ui.js';
+import { families, summary } from './chem-families.js';
+import { structures } from './chem-data.js';
+import { elements, superscript } from './chem-elements.js';
+import { createLewis } from './chem-lewis.js';
+import { createViewer, rockSalt } from './chem-3d.js';
 
-Object.assign(copy,{heroLink:['Explorar as familias ↓','Explorar las familias ↓'],mapEyebrow:['MAPA RÁPIDO','MAPA RÁPIDO'],mapTitle:['As familias dunha ollada','Las familias de un vistazo'],mapIntro:['Pulsa unha fila para abrir un exemplo no laboratorio. As táboas comparan patróns, non substitúen as regras completas de nomenclatura.','Pulsa una fila para abrir un ejemplo en el laboratorio. Las tablas comparan patrones, no sustituyen las reglas completas de nomenclatura.'],colFamily:['Familia','Familia'],colClue:['Como recoñecela','Cómo reconocerla'],colExample:['Exemplo','Ejemplo'],studioEyebrow:['LABORATORIO VISUAL','LABORATORIO VISUAL'],studioTitle:['Mira dentro da fórmula','Mira dentro de la fórmula'],studioIntro:['Selecciona unha fila da táboa ou cambia de familia aquí. Os modelos espaciais de grupos son esquemas, non predicións de xeometría molecular.','Selecciona una fila de la tabla o cambia de familia aquí. Los modelos espaciales de grupos son esquemas, no predicciones de geometría molecular.'],familyLabel:['Familia','Familia'],viewFlat:['Plano','Plano'],viewSpace:['Espacial','Espacial'],viewElectrons:['Electróns','Electrones'],pause:['Pausar','Pausar'],play:['Animar','Animar'],turn:['Girar 30°','Girar 30°'],practiceEyebrow:['PRACTICA','PRACTICA']});
-const $=q=>document.querySelector(q);let language=new URLSearchParams(location.search).get('lang')==='es'?'es':'gl',branch='inorganic',familyIndex=0,exampleIndex=0,quizIndex=0,answered=false,score=0,rounds=0;const local=x=>x[Number(language==='es')];
-const summary={
- inorganic:[['Metal + O²⁻','Metal + O²⁻'],['Non metal + O','No metal + O'],['Metal + H⁻','Metal + H⁻'],['Metal + OH⁻','Metal + OH⁻'],['H + non metal (aq)','H + no metal (aq)'],['H + O + elemento central','H + O + elemento central'],['Metal + anión sen O','Metal + anión sin O'],['Metal + oxoanión','Metal + oxoanión']],
- organic:[['Só enlaces C–C simples','Solo enlaces C–C simples'],['Enlace C=C','Enlace C=C'],['Enlace C≡C','Enlace C≡C'],['Grupo –OH','Grupo –OH'],['Grupo terminal –CHO','Grupo terminal –CHO'],['C=O no interior','C=O en el interior'],['Grupo –COOH','Grupo –COOH'],['Grupo –C(=O)–O–','Grupo –C(=O)–O–'],['Grupo –NH₂','Grupo –NH₂']]
+const copy = {
+  pageTitle: ['Atlas de formulación', 'Atlas de formulación'],
+  level: ['Física e Química, 1.º de Bacharelato', 'Física y Química, 1.º de Bachillerato'],
+  title: ['Atlas de formulación', 'Atlas de formulación'],
+  lead: ['Unha fórmula conta unha historia de electróns. Mira de que átomo vén cada un, xira as moléculas en 3D e descobre por que se unen así.', 'Una fórmula cuenta una historia de electrones. Mira de qué átomo viene cada uno, gira las moléculas en 3D y descubre por qué se unen así.'],
+  navFamilies: ['Familias', 'Familias'], navLab: ['Laboratorio', 'Laboratorio'], navAtoms: ['Átomos', 'Átomos'], navPractice: ['Practica', 'Practica'], navSheet: ['Chuleta e tarefa', 'Chuleta y tarea'],
+  mapTitle: ['As familias dunha ollada', 'Las familias de un vistazo'],
+  mapIntro: ['Pulsa unha familia para abrila no laboratorio.', 'Pulsa una familia para abrirla en el laboratorio.'],
+  inorganic: ['Inorgánica', 'Inorgánica'], organic: ['Orgánica', 'Orgánica'],
+  colFamily: ['Familia', 'Familia'], colClue: ['Como recoñecela', 'Cómo reconocerla'], colExample: ['Exemplo', 'Ejemplo'],
+  labTitle: ['Mira dentro da fórmula', 'Mira dentro de la fórmula'],
+  labIntro: ['Escolle un composto. Na vista de electróns, cada punto é un electrón e a súa cor di de que átomo saíu. Na vista 3D ves a forma real da molécula.', 'Elige un compuesto. En la vista de electrones, cada punto es un electrón y su color dice de qué átomo salió. En la vista 3D ves la forma real de la molécula.'],
+  viewGroup: ['Vista', 'Vista'], viewLewis: ['Electróns', 'Electrones'], view3d: ['Modelo 3D', 'Modelo 3D'],
+  formBtn: ['Ver como se forma', 'Ver cómo se forma'], pairsGroup: ['Como mostrar os pares', 'Cómo mostrar los pares'], pairsDots: ['Pares en puntos', 'Pares en puntos'], pairsLines: ['Pares en liñas', 'Pares en líneas'],
+  rotate: ['Xirar', 'Girar'], turnX: ['Xirar 90° arredor do eixo X', 'Girar 90° alrededor del eje X'], turnY: ['Xirar 90° arredor do eixo Y', 'Girar 90° alrededor del eje Y'], turnZ: ['Xirar 90° arredor do eixo Z', 'Girar 90° alrededor del eje Z'],
+  spin: ['Xiro continuo', 'Giro continuo'], reset: ['Recolocar', 'Recolocar'], lattice: ['Ver a rede', 'Ver la red'],
+  zoomIn: ['Ampliar', 'Ampliar'], zoomOut: ['Reducir', 'Reducir'], expand: ['Pantalla completa', 'Pantalla completa'],
+  branchGroup: ['Rama da química', 'Rama de la química'], familyLabel: ['Familia', 'Familia'], examplesGroup: ['Exemplos', 'Ejemplos'],
+  atomsTitle: ['Os átomos, un a un', 'Los átomos, uno a uno'],
+  atomsIntro: ['As capas de electróns de cada elemento do composto. Os de valencia, na capa máis externa, son os que participan no enlace. Pulsa unha ficha para resaltar ese elemento no modelo.', 'Las capas de electrones de cada elemento del compuesto. Los de valencia, en la capa más externa, son los que participan en el enlace. Pulsa una ficha para resaltar ese elemento en el modelo.'],
+  practiceTitle: ['Practica', 'Practica'], practiceIntro: ['Primeiro recoñece fórmulas; despois constrúe sales equilibrando cargas.', 'Primero reconoce fórmulas; después construye sales equilibrando cargas.'],
+  next: ['Outro reto', 'Otro reto'], saltTitle: ['Constrúe unha sal', 'Construye una sal'], positive: ['Ión positivo', 'Ion positivo'], negative: ['Ión negativo', 'Ion negativo'],
+  offlineTitle: ['Agora, sen pantalla', 'Ahora, sin pantalla'],
+  offline: ['Leva a chuleta ao caderno e resolve a tarefa en papel. As solucións están na versión para docentes e familias.', 'Lleva la chuleta al cuaderno y resuelve la tarea en papel. Las soluciones están en la versión para docentes y familias.'],
+  sheetPdf: ['Chuleta (PDF)', 'Chuleta (PDF)'], taskPdf: ['Tarefa (PDF)', 'Tarea (PDF)'], sheetOnline: ['Ver a chuleta en liña', 'Ver la chuleta en línea'],
+  sources: ['Fontes:', 'Fuentes:'], sourcesNote: ['Xeometrías 3D calculadas con RDKit (campo de forzas MMFF).', 'Geometrías 3D calculadas con RDKit (campo de fuerzas MMFF).'],
 };
-const visualizer=createChemistryVisualizer($('#molecule-svg'));
-let zoom=1,expanded=false,panX=0,panY=0;
-function adjustView(){const width=740/zoom,height=380/zoom;$('#molecule-svg').setAttribute('viewBox',`${320+panX-width/2} ${130+panY-height/2} ${width} ${height}`)}
-function electronLesson(item){const es=language==='es';const box=$('#electron-lesson');box.hidden=view!=='electrons';if(box.hidden)return;let parts;
- if(item.f==='Na₂O')parts=es?['Antes: dos átomos de Na tienen 1 electrón de valencia cada uno; O tiene 6.','Cada Na cede 1 electrón. Los dos electrones violetas llegan al oxígeno.','Después: 2 Na⁺ y O²⁻; O tiene 8 electrones en su capa externa (6 propios + 2 recibidos). Se atraen por sus cargas.']:['Antes: dous átomos de Na teñen 1 electrón de valencia cada un; O ten 6.','Cada Na cede 1 electrón. Os dous electróns violetas chegan ao osíxeno.','Despois: 2 Na⁺ e O²⁻; O ten 8 electróns na capa externa (6 propios + 2 recibidos). Atráense polas súas cargas.'];
- else if(item.f==='CaO')parts=es?['Antes: Ca tiene 2 electrones de valencia y O tiene 6.','Ca cede sus 2 electrones al oxígeno.','Después: Ca²⁺ y O²⁻; el oxígeno cuenta 8 electrones externos (6 + 2). La atracción entre iones da lugar al sólido.']:['Antes: Ca ten 2 electróns de valencia e O ten 6.','Ca cede os seus 2 electróns ao osíxeno.','Despois: Ca²⁺ e O²⁻; o osíxeno conta 8 electróns externos (6 + 2). A atracción entre ións dá lugar ao sólido.'];
- else if(item.f==='CO₂')parts=es?['Antes: C aporta 4 electrones de valencia y cada O aporta 6: 16 en total.','Cada C=O comparte 2 pares (4 electrones); cada par tiene un punto verde del C y uno naranja del O.','Después: cada O conserva 2 pares libres (4 electrones) y comparte 2 pares; C comparte 4 pares en total.']:['Antes: C achega 4 electróns de valencia e cada O achega 6: 16 en total.','Cada C=O comparte 2 pares (4 electróns); cada par ten un punto verde do C e un laranxa do O.','Despois: cada O conserva 2 pares libres (4 electróns) e comparte 2 pares; C comparte 4 pares en total.'];
- else if(item.ions)parts=es?['Lee las cargas de los iones, no posiciones de electrones en una molécula.','Suma las cargas positivas y negativas hasta obtener cero.','La fórmula da la proporción mínima; el sólido contiene una red.']:['Le as cargas dos ións, non posicións dos electróns nunha molécula.','Suma as cargas positivas e negativas ata obter cero.','A fórmula dá a proporción mínima; o sólido contén unha rede.'];
- else if(item.branch?.label==='O'&&item.branch.order===2)parts=es?['El C del grupo carbonilo aporta 4 electrones de valencia; el O aporta 6.','En C=O se comparten 2 pares: 4 electrones, uno verde y uno naranja por par.','El O conserva otros 2 pares libres (4 electrones). CH₃/CH₂ están abreviados.']:['O C do grupo carbonilo achega 4 electróns de valencia; o O achega 6.','En C=O compártense 2 pares: 4 electróns, un verde e un laranxa por par.','O O conserva outros 2 pares libres (4 electróns). CH₃/CH₂ están abreviados.'];
- else parts=es?['El color del punto indica el átomo o grupo de origen.','Un enlace simple tiene 1 par compartido; uno doble, 2; uno triple, 3.','Los grupos escritos como CH₃/CH₂ están abreviados: aquí se ven los enlaces entre grupos, no todos los electrones de una estructura de Lewis.']:['A cor do punto indica o átomo ou grupo de orixe.','Un enlace simple ten 1 par compartido; un dobre, 2; un triplo, 3.','Os grupos escritos como CH₃/CH₂ están abreviados: aquí vense os enlaces entre grupos, non todos os electróns dunha estrutura de Lewis.'];
- box.replaceChildren(...parts.map((part,index)=>{const p=document.createElement('p');const b=document.createElement('strong');b.textContent=(index+1).toString().padStart(2,'0');p.append(b,document.createTextNode(part));return p}));}
+setupPage({ copy, base: '../', current: 'apps' });
 
-let view='flat',rotation=24,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,frame=0,lastTime=0,dragX=null;
-function renderTables(){for(const key of ['inorganic','organic']){const body=$('#summary-'+key);body.replaceChildren(...families[key].map((family,index)=>{const row=document.createElement('tr');row.dataset.active=String(branch===key&&familyIndex===index);const title=document.createElement('th');title.scope='row';const button=document.createElement('button');button.type='button';button.textContent=local(family.name);button.setAttribute('aria-pressed',String(branch===key&&familyIndex===index));button.addEventListener('click',()=>{branch=key;familyIndex=index;exampleIndex=quizIndex=score=rounds=0;answered=false;render();$('#laboratorio').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})});title.append(button);const clue=document.createElement('td');clue.textContent=local(summary[key][index]);const example=document.createElement('td');example.textContent=family.examples[0].f;row.append(title,clue,example);return row}))}}
-function renderModel(){const item=families[branch][familyIndex].examples[exampleIndex];$('#model-note').textContent=visualizer.render(item,view,rotation,language);adjustView();electronLesson(item);document.querySelectorAll('[data-view]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));$('.chem-motion-controls').hidden=view!=='space';$('#motion-toggle').textContent=playing?local(copy.pause):local(copy.play)}
-function animation(time){if(view!=='space'||!playing||document.hidden){frame=0;return}rotation=(rotation+Math.min(time-lastTime,50)*.025)%360;lastTime=time;renderModel();frame=requestAnimationFrame(animation)}
-function startAnimation(){cancelAnimationFrame(frame);frame=0;lastTime=performance.now();if(view==='space'&&playing&&!document.hidden)frame=requestAnimationFrame(animation)}
-function renderQuiz(){const family=families[branch][familyIndex],item=family.examples[quizIndex%family.examples.length];$('#quiz-progress').textContent=local(['Reto ','Reto '])+(rounds+(answered?0:1))+' · '+local(family.name)+(rounds?' · '+score+'/'+rounds:'');$('#quiz-question').textContent=local(['Cal é a fórmula de ','¿Cuál es la fórmula de '])+local(item.n)+'?';const options=$('#quiz-options');options.replaceChildren(...family.examples.map(sample=>{const button=document.createElement('button');button.type='button';button.className='pill';button.textContent=sample.f;button.disabled=answered;button.addEventListener('click',()=>{if(answered)return;answered=true;rounds++;if(sample===item)score++;$('#quiz-feedback').textContent=(sample===item?local(['Correcto. ','Correcto. ']):local(['Revisa a estrutura. ','Revisa la estructura. ']))+local(item.n)+' → '+item.f+'. '+local(family.rule);renderQuiz()});return button}));if(!answered)$('#quiz-feedback').textContent=''}
-function render(){document.documentElement.lang=language;document.querySelectorAll('[data-c]').forEach(node=>node.textContent=local(copy[node.dataset.c]));document.querySelectorAll('[data-lang]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.lang===language)));document.querySelectorAll('[data-branch]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.branch===branch)));$('#back').href='../aula.html?lang='+language+'#explorar';$('#legal-link').href='../legal.html?lang='+language;$('#cheat-image').href='../descargas/formulacion-chuleta-'+language+'.png';$('#zoom-in').setAttribute('aria-label',local(copy.zoomIn));$('#zoom-out').setAttribute('aria-label',local(copy.zoomOut));$('#expand-model').textContent=local(expanded?copy.collapse:copy.expand);renderTables();const selector=$('#family-select');selector.replaceChildren(...families[branch].map((family,index)=>{const option=document.createElement('option');option.value=String(index);option.textContent=local(family.name);return option}));selector.value=String(familyIndex);const family=families[branch][familyIndex],item=family.examples[exampleIndex];$('#family-type').textContent=local([branch==='organic'?'Orgánica':'Inorgánica',branch==='organic'?'Orgánica':'Inorgánica']);$('#family-name').textContent=local(family.name);$('#family-rule').textContent=local(family.rule);$('#active-formula').textContent=item.f;$('#active-name').textContent=local(item.n);$('#naming-hint').textContent=local(['Compara os tres exemplos: observa os átomos, a proporción e os grupos que cambian.','Compara los tres ejemplos: observa los átomos, la proporción y los grupos que cambian.']);$('#example-list').replaceChildren(...family.examples.map((example,index)=>{const button=document.createElement('button');button.type='button';button.className='pill';button.setAttribute('aria-pressed',String(index===exampleIndex));button.textContent=example.f;button.addEventListener('click',()=>{exampleIndex=index;render()});return button}));renderModel();renderQuiz();startAnimation()}
+const $ = q => document.querySelector(q);
+let branch = 'inorganic', familyIndex = 0, exampleIndex = 0, view = 'lewis', pairs = 'dots', zoom = 1, highlight = null, lattice = false, animating = false;
+let quizIndex = 0, answered = false, score = 0, rounds = 0;
+const lewis = createLewis($('#lewis'));
+const viewer = createViewer($('#viewer3d'), { onChange: ({ spin }) => $('#spin').setAttribute('aria-pressed', String(spin)) });
+const current = () => families[branch][familyIndex].examples[exampleIndex];
+const structure = () => structures[current().f];
 
-document.querySelectorAll('[data-lang]').forEach(button=>button.addEventListener('click',()=>{language=button.dataset.lang;render()}));
-document.querySelectorAll('[data-branch]').forEach(button=>button.addEventListener('click',()=>{branch=button.dataset.branch;familyIndex=exampleIndex=quizIndex=0;answered=false;score=rounds=0;render()}));
-$('#family-select').addEventListener('change',event=>{familyIndex=Number(event.target.value);exampleIndex=quizIndex=score=rounds=0;answered=false;render()});
-document.querySelectorAll('[data-view]').forEach(button=>button.addEventListener('click',()=>{view=button.dataset.view;renderModel();startAnimation()}));
-$('#motion-toggle').addEventListener('click',()=>{playing=!playing;renderModel();startAnimation()});
-$('#turn-step').addEventListener('click',()=>{playing=false;rotation=(rotation+30)%360;renderModel();startAnimation()});
-$('#zoom-in').addEventListener('click',()=>{zoom=Math.min(1.7,Math.round((zoom+.15)*100)/100);adjustView()});
-$('#zoom-out').addEventListener('click',()=>{zoom=Math.max(.65,Math.round((zoom-.15)*100)/100);adjustView()});
-$('#zoom-reset').addEventListener('click',()=>{zoom=1;panX=panY=0;adjustView()});
-$('#expand-model').addEventListener('click',()=>{expanded=!expanded;$('.chem-visual').classList.toggle('is-expanded',expanded);$('#expand-model').setAttribute('aria-expanded',String(expanded));$('#expand-model').textContent=local(expanded?copy.collapse:copy.expand)});
-const molecule=$('#molecule-svg');let dragY=null;molecule.addEventListener('pointerdown',event=>{dragX=event.clientX;dragY=event.clientY;if(view==='space'){playing=false;renderModel();startAnimation()}molecule.setPointerCapture(event.pointerId)});molecule.addEventListener('pointermove',event=>{if(dragX===null)return;if(view==='space'){rotation=(rotation+(event.clientX-dragX)*.6+360)%360;renderModel()}else{const rect=molecule.getBoundingClientRect();panX-=(event.clientX-dragX)*740/zoom/rect.width;panY-=(event.clientY-dragY)*380/zoom/rect.height;adjustView()}dragX=event.clientX;dragY=event.clientY});molecule.addEventListener('pointerup',()=>{dragX=dragY=null});molecule.addEventListener('pointercancel',()=>{dragX=dragY=null});
-document.addEventListener('visibilitychange',startAnimation);
-$('#quiz-next').addEventListener('click',()=>{quizIndex=(quizIndex+1)%3;answered=false;renderQuiz()});render();
+// ——— análise de electróns ———
+function analyse(s) {
+  const atoms = s.atoms, bonds = s.bonds, ionic = new Set(atoms.map(a => a.frag)).size > 1;
+  const around = atoms.map((a, i) => a.lone + 2 * bonds.filter(b => b.a === i || b.b === i).reduce((n, b) => n + b.o, 0));
+  const bondsOf = i => bonds.filter(b => b.a === i || b.b === i);
+  const shared = bonds.reduce((n, b) => n + b.o, 0), lone = atoms.reduce((n, a) => n + a.lone, 0);
+  const transferred = atoms.filter(a => elements[a.el].metal && a.q > 0).reduce((n, a) => n + a.q, 0);
+  return { ionic, around, bondsOf, shared, lone, transferred };
+}
+
+const countBy = list => list.reduce((m, x) => m.set(x, (m.get(x) || 0) + 1), new Map());
+
+function countPanel() {
+  const s = structure(), A = analyse(s), box = $('#count');
+  const byEl = countBy(s.atoms.map(a => a.el));
+  const parts = [...byEl].map(([e, n]) => {
+    const metal = elements[e].metal;
+    const v = metal ? s.atoms.find(a => a.el === e).q : elements[e].valence;
+    return { e, n, v };
+  });
+  const total = parts.reduce((x, p) => x + p.n * p.v, 0);
+  const sum = parts.map(p => `<span class="tag" style="--c:${elements[p.e].color}">${p.e}</span> ${p.n > 1 ? p.n + ' × ' : ''}${p.v}`).join(' + ');
+  const rows = [];
+  rows.push(`<p class="sum"><strong>${t(A.ionic ? ['Electróns que interveñen', 'Electrones que intervienen'] : ['Electróns de valencia', 'Electrones de valencia'])}</strong><br>${sum} = <b>${total}</b></p>`);
+  if (A.transferred) rows.push(`<p>${t(['O metal cede', 'El metal cede'])} <b>${A.transferred}</b> ${t(A.transferred === 1 ? ['electrón', 'electrón'] : ['electróns', 'electrones'])} ${t(['ao non metal: os puntos coa cor do metal están agora no anión.', 'al no metal: los puntos con el color del metal están ahora en el anión.'])}</p>`);
+  if (A.shared) rows.push(`<p>${t(['Pares compartidos', 'Pares compartidos'])}: <b>${A.shared}</b> (${A.shared * 2} e⁻) · ${t(['Pares libres', 'Pares libres'])}: <b>${A.lone / 2}</b> (${A.lone} e⁻)</p>`);
+  // comprobación por tipo de átomo
+  const seen = new Map();
+  s.atoms.forEach((a, i) => {
+    if (elements[a.el].metal && a.q > 0) return;
+    const key = a.el + '|' + A.around[i] + '|' + a.lone;
+    if (!seen.has(key)) seen.set(key, { a, i, n: 0 });
+    seen.get(key).n++;
+  });
+  const checks = [...seen.values()].map(({ a, i }) => {
+    const target = a.el === 'H' ? 2 : 8, got = A.around[i];
+    const status = got === target ? '✓' : got > target ? t(['octeto ampliado', 'octeto ampliado']) : '';
+    const bondE = got - a.lone;
+    return `<li><span class="tag" style="--c:${elements[a.el].color}">${a.el}${a.q && A.ionic ? superscript(Math.abs(a.q) > 1 ? Math.abs(a.q) : '').replace('¹', '') + (a.q > 0 ? '⁺' : '⁻') : ''}</span> ${a.lone} ${t(['libres', 'libres'])} + ${bondE} ${t(['compartidos', 'compartidos'])} = <b>${got}</b> ${status}</li>`;
+  });
+  if (checks.length) rows.push(`<p class="sub">${t(['Electróns arredor de cada átomo', 'Electrones alrededor de cada átomo'])}</p><ul class="checks">${checks.join('')}</ul>`);
+  if ([...seen.values()].some(({ a, i }) => A.around[i] > 8)) rows.push(`<p class="hint">${t(['O xofre está no 3.º período e pode rodearse de máis de 8 electróns. Tamén se pode debuxar con cargas formais (S⁺–O⁻) cumprindo o octeto; esta é a representación habitual en Bacharelato.', 'El azufre está en el 3.er periodo y puede rodearse de más de 8 electrones. También se puede dibujar con cargas formales (S⁺–O⁻) cumpliendo el octeto; esta es la representación habitual en Bachillerato.'])}</p>`);
+  if (s.atoms.some(a => a.q) && !A.ionic) rows.push(`<p class="hint">${t(['No HNO₃ o nitróxeno pon os dous electróns dun enlace (por iso ese par ten dous puntos azuis) e queda con carga formal +; ese osíxeno queda con −.', 'En el HNO₃ el nitrógeno pone los dos electrones de un enlace (por eso ese par tiene dos puntos azules) y queda con carga formal +; ese oxígeno queda con −.'])}</p>`);
+  box.innerHTML = rows.join('');
+}
+
+// ——— átomos ———
+function bohr(e, data) {
+  const size = 150, c = size / 2, svg = svgEl('svg', { viewBox: `0 0 ${size} ${size}`, class: 'bohr', 'aria-hidden': 'true' });
+  const shells = data.shells, n = shells.length, r0 = 17, step = (c - 8 - r0) / n;
+  svg.append(svgEl('circle', { cx: c, cy: c, r: r0 - 2, fill: data.color, 'fill-opacity': .25, stroke: data.color }));
+  svg.append(svgEl('text', { x: c, y: c + 5, class: 'bohr-sym' }, e));
+  shells.forEach((count, k) => {
+    const r = r0 + step * (k + 1), outer = k === n - 1;
+    svg.append(svgEl('circle', { cx: c, cy: c, r, fill: 'none', class: 'bohr-ring' }));
+    for (let j = 0; j < count; j++) {
+      const ang = -Math.PI / 2 + j * 2 * Math.PI / count + k * .3;
+      svg.append(svgEl('circle', { cx: c + r * Math.cos(ang), cy: c + r * Math.sin(ang), r: outer ? 4 : 2.6, fill: outer ? data.color : 'var(--ink-faint)', class: outer ? 'bohr-val' : '' }));
+    }
+  });
+  return svg;
+}
+
+function roleText(el, s, A) {
+  const idx = s.atoms.map((a, i) => i).filter(i => s.atoms[i].el === el);
+  const a0 = s.atoms[idx[0]];
+  const d = elements[el];
+  if (d.metal && a0.q > 0) {
+    const base = t(['Cede', 'Cede']) + ` ${a0.q} e⁻ → ${el}${a0.q > 1 ? superscript(a0.q) : ''}⁺. `;
+    if (el === 'Fe') return base + t(['Perde os 2 electróns 4s e 1 dos 3d.', 'Pierde los 2 electrones 4s y 1 de los 3d.']);
+    return base + t(['Queda coa configuración do gas nobre anterior.', 'Queda con la configuración del gas noble anterior.']);
+  }
+  const phrases = new Map();
+  idx.forEach(i => {
+    const a = s.atoms[i], bs = A.bondsOf(i), order = bs.reduce((n, b) => n + b.o, 0);
+    const received = a.lo.filter(o => o !== i && elements[s.atoms[o].el].metal).length;
+    let p;
+    if (!bs.length) p = t(['recibe', 'recibe']) + ` ${received} e⁻ → ${el}${Math.abs(a.q) > 1 ? superscript(Math.abs(a.q)) : ''}⁻ ` + t(['e completa', 'y completa']) + ` ${el === 'H' ? 2 : 8}`;
+    else {
+      const names = bs.map(b => b.o).sort().reverse().map(o => t([['simple', 'dobre', 'triplo'][o - 1], ['simple', 'doble', 'triple'][o - 1]]));
+      p = `${t(bs.length === 1 ? ['enlace', 'enlace'] : ['enlaces', 'enlaces'])} ${names.join(' + ')} (${order} ${t(order === 1 ? ['par compartido', 'par compartido'] : ['pares compartidos', 'pares compartidos'])})`;
+      p += a.lone ? `, ${a.lone / 2} ${t(a.lone === 2 ? ['par libre', 'par libre'] : ['pares libres', 'pares libres'])}` : `, ${t(['sen pares libres', 'sin pares libres'])}`;
+      if (a.q) p += `, ${t(['carga formal', 'carga formal'])} ${a.q > 0 ? '+' : '−'}${Math.abs(a.q)}`;
+      if (received) p += `; ${t(['leva', 'lleva'])} ${received} e⁻ ${t(['do metal', 'del metal'])}`;
+    }
+    phrases.set(p, (phrases.get(p) || 0) + 1);
+  });
+  return [...phrases].map(([p, n]) => (idx.length > 1 ? `${n} ${el}: ` : '') + p).join('. ') + '.';
+}
+
+function atomsPanel() {
+  const s = structure(), A = analyse(s), box = $('#atoms');
+  const list = [...countBy(s.atoms.map(a => a.el))];
+  box.replaceChildren(...list.map(([e, n]) => {
+    const d = elements[e];
+    const card = el('button', { type: 'button', class: 'atom-card', style: `--c:${d.color}`, 'aria-pressed': String(highlight === e), onclick: () => { highlight = highlight === e ? null : e; lewis.highlight(highlight); viewer.highlight(highlight); atomsPanel(); } });
+    card.append(bohr(e, d));
+    const info = el('div', { class: 'atom-info' });
+    info.append(el('h3', {}, el('span', { class: 'sym', text: e }), ' ', t(d.name), n > 1 ? el('span', { class: 'times', text: ` × ${n}` }) : null));
+    info.append(el('dl', {},
+      el('div', {}, el('dt', { text: t(['Número atómico', 'Número atómico']) }), el('dd', { text: 'Z = ' + d.Z })),
+      el('div', {}, el('dt', { text: t(['Electróns totais', 'Electrones totales']) }), el('dd', { text: String(d.Z) })),
+      el('div', {}, el('dt', { text: t(['De valencia', 'De valencia']) }), el('dd', { text: String(d.valence) })),
+      el('div', {}, el('dt', { text: t(['Capas', 'Capas']) }), el('dd', { text: d.shells.join(' · ') })),
+      el('div', { class: 'wide' }, el('dt', { text: t(['Configuración', 'Configuración']) }), el('dd', { text: d.config })),
+      el('div', { class: 'wide' }, el('dt', { text: t(['Grupo e período', 'Grupo y periodo']) }), el('dd', { text: `${t(['Grupo', 'Grupo'])} ${d.group}, ${t(['período', 'periodo'])} ${d.period}` }))));
+    if (d.valenceNote) info.append(el('p', { class: 'hint', text: t(d.valenceNote) }));
+    info.append(el('p', { class: 'role', text: t(['Neste composto: ', 'En este compuesto: ']) + roleText(e, s, A) }));
+    card.append(info);
+    return card;
+  }));
+}
+
+// ——— vista ———
+function caption(phase) {
+  const s = structure(), A = analyse(s);
+  const c = $('#caption');
+  if (view === '3d') { c.textContent = lattice ? t(['Rede cristalina: cada ión rodéase de 6 de signo contrario. A fórmula só indica a proporción 1:1.', 'Red cristalina: cada ion se rodea de 6 de signo contrario. La fórmula solo indica la proporción 1:1.']) : A.ionic ? t(['Unidade fórmula: ións separados. No sólido real forman unha rede.', 'Unidad fórmula: iones separados. En el sólido real forman una red.']) : t(['Arrastra para xirar en X e Y. Usa os botóns para xirar 90° arredor de cada eixo.', 'Arrastra para girar en X e Y. Usa los botones para girar 90° alrededor de cada eje.']); return; }
+  if (phase === 'before') c.textContent = t(['Antes: cada átomo só, cos seus electróns de valencia.', 'Antes: cada átomo solo, con sus electrones de valencia.']);
+  else if (phase === 'moving') c.textContent = A.ionic ? t(['O metal cede os seus electróns de valencia ao non metal…', 'El metal cede sus electrones de valencia al no metal…']) : t(['Os átomos achéganse e comparten pares de electróns…', 'Los átomos se acercan y comparten pares de electrones…']);
+  else c.textContent = A.ionic ? t(['Despois: ións con cargas opostas que se atraen. Cada punto conserva a cor do átomo do que saíu.', 'Después: iones con cargas opuestas que se atraen. Cada punto conserva el color del átomo del que salió.']) : t(['Cada enlace é un par de electróns; cada átomo achega un, e por iso o par ten dúas cores.', 'Cada enlace es un par de electrones; cada átomo aporta uno, y por eso el par tiene dos colores.']);
+}
+
+function legend() {
+  const s = structure();
+  $('#legend').replaceChildren(...[...new Set(s.atoms.map(a => a.el))].map(e => el('span', {}, el('i', { style: `background:${elements[e].color}` }), `${e} · ${t(elements[e].name)}`)));
+}
+
+const hasLattice = () => ['NaCl', 'CaO'].includes(current().f);
+function setStructure() {
+  const s = structure();
+  lewis.set(s); lewis.mode(pairs); lewis.highlight(highlight);
+  const lat = lattice && hasLattice();
+  viewer.set(lat ? rockSalt(current().f === 'NaCl' ? 'Na' : 'Ca', current().f === 'NaCl' ? 'Cl' : 'O', current().f === 'NaCl' ? 1 : 2) : s);
+  viewer.highlight(highlight);
+  $('#lewis').setAttribute('aria-label', `${t(['Estrutura de Lewis de', 'Estructura de Lewis de'])} ${current().f}`);
+  $('#viewer3d').setAttribute('aria-label', `${t(['Modelo 3D de', 'Modelo 3D de'])} ${current().f}. ${t(['Usa as frechas para xirar.', 'Usa las flechas para girar.'])}`);
+}
+
+function drawView() {
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
+  document.querySelectorAll('[data-pairs]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pairs === pairs)));
+  document.querySelectorAll('[data-for]').forEach(n => { n.hidden = n.dataset.for !== view; });
+  $('#lewis').toggleAttribute('hidden', view !== 'lewis');
+  $('#viewer3d').hidden = view !== '3d';
+  $('#lattice').hidden = !hasLattice();
+  $('#lattice').setAttribute('aria-pressed', String(lattice && hasLattice()));
+  if (view === '3d') viewer.redraw();
+  caption('after');
+}
+
+// ——— táboas, selector e quiz ———
+function tables() {
+  for (const key of ['inorganic', 'organic']) {
+    $('#summary-' + key).replaceChildren(...families[key].map((fam, index) => {
+      const active = branch === key && familyIndex === index;
+      const btn = el('button', { type: 'button', 'aria-pressed': String(active), text: t(fam.name), onclick: () => { branch = key; familyIndex = index; exampleIndex = 0; resetQuiz(); lattice = false; draw(); $('#laboratorio').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' }); } });
+      return el('tr', { 'data-active': String(active) }, el('th', { scope: 'row' }, btn), el('td', { text: t(summary[key][index]) }), el('td', { class: 'mono', text: fam.examples[0].f }));
+    }));
+  }
+}
+function selector() {
+  document.querySelectorAll('[data-branch]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.branch === branch)));
+  const sel = $('#family-select');
+  sel.replaceChildren(...families[branch].map((f, i) => el('option', { value: i, text: t(f.name), selected: i === familyIndex })));
+  const fam = families[branch][familyIndex];
+  $('#examples').replaceChildren(...fam.examples.map((ex, i) => el('button', { type: 'button', class: 'chip', 'aria-pressed': String(i === exampleIndex), text: ex.f, onclick: () => { exampleIndex = i; lattice = false; draw(); } })));
+  $('#formula').textContent = current().f;
+  $('#cname').textContent = t(current().n);
+  $('#rule').textContent = t(fam.rule);
+}
+function resetQuiz() { quizIndex = 0; answered = false; score = 0; rounds = 0; }
+function quiz() {
+  const fam = families[branch][familyIndex], item = fam.examples[quizIndex % fam.examples.length];
+  $('#quiz-progress').textContent = `${t(fam.name)}${rounds ? ` · ${score}/${rounds}` : ''}`;
+  $('#quiz-question').textContent = t(['Cal é a fórmula de ', '¿Cuál es la fórmula de ']) + t(item.n).toLowerCase() + '?';
+  $('#quiz-options').replaceChildren(...fam.examples.map(sample => el('button', {
+    type: 'button', class: 'chip mono', disabled: answered, text: sample.f,
+    'data-state': answered ? (sample === item ? 'right' : 'other') : null,
+    onclick: () => { if (answered) return; answered = true; rounds++; const ok = sample === item; if (ok) score++; $('#quiz-feedback').textContent = (ok ? t(['Correcto. ', 'Correcto. ']) : t(['Non é esa. ', 'No es esa. '])) + `${t(item.n)}: ${item.f}. ` + t(fam.rule); $('#quiz-feedback').dataset.ok = String(ok); quiz(); },
+  })));
+  if (!answered) $('#quiz-feedback').textContent = '';
+}
+
+// ——— sales ———
+const ions = { Na: [1, 'Na', 'Na'], K: [1, 'K', 'K'], Ca: [2, 'Ca', 'Ca'], Al: [3, 'Al', 'Al'], Fe: [3, 'Fe', 'Fe'], NH4: [1, 'NH₄', 'N', true], Cl: [1, 'Cl', 'Cl'], O: [2, 'O', 'O'], NO3: [1, 'NO₃', 'N', true], SO4: [2, 'SO₄', 'S', true], CO3: [2, 'CO₃', 'C', true] };
+const sub = n => String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]);
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+function salt() {
+  const [qp, fp, ep, polyP] = ions[$('#cation').value], [qn, fn, en, polyN] = ions[$('#anion').value];
+  const lcm = qp * qn / gcd(qp, qn), np = lcm / qp, nn = lcm / qn;
+  const part = (f, n, poly) => (n === 1 ? f : (poly ? `(${f})` : f) + sub(n));
+  $('#salt-formula').textContent = part(fp, np, polyP) + part(fn, nn, polyN);
+  $('#salt-explain').textContent = `${np} × (+${qp}) + ${nn} × (−${qn}) = 0. ` + t(['Os subíndices dan a proporción mínima de ións.', 'Los subíndices dan la proporción mínima de iones.']);
+  const make = (f, q, sign, color, n) => Array.from({ length: n }, (_, i) => el('span', { class: 'ion ' + sign, style: `--c:${color};animation-delay:${i * 80}ms`, text: f + (q > 1 ? superscript(q) : '') + (sign === 'pos' ? '⁺' : '⁻') }));
+  $('#salt-visual').replaceChildren(el('div', {}, ...make(fp, qp, 'pos', elements[ep].color, np)), el('div', {}, ...make(fn, qn, 'neg', elements[en].color, nn)));
+}
+
+function draw() {
+  tables(); selector(); setStructure(); drawView(); countPanel(); atomsPanel(); legend(); quiz(); salt();
+  $('#dl-sheet').href = `../descargas/formulacion-chuleta-${state.lang}.pdf`;
+  $('#dl-task').href = `../descargas/formulacion-tarefa-${state.lang}.pdf`;
+}
+
+// ——— eventos ———
+document.querySelectorAll('[data-branch]').forEach(b => b.addEventListener('click', () => { branch = b.dataset.branch; familyIndex = exampleIndex = 0; lattice = false; resetQuiz(); draw(); }));
+$('#family-select').addEventListener('change', e => { familyIndex = Number(e.target.value); exampleIndex = 0; lattice = false; resetQuiz(); draw(); });
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; if (view !== '3d') viewer.spin(false); drawView(); }));
+document.querySelectorAll('[data-pairs]').forEach(b => b.addEventListener('click', () => { pairs = b.dataset.pairs; lewis.mode(pairs); drawView(); }));
+$('#form-bond').addEventListener('click', () => {
+  if (animating) return;
+  animating = true; caption('before'); $('#form-bond').disabled = true;
+  setTimeout(() => caption('moving'), 500);
+  lewis.animate(() => { animating = false; $('#form-bond').disabled = false; lewis.mode(pairs); caption('after'); });
+});
+document.querySelectorAll('[data-turn]').forEach(b => b.addEventListener('click', () => viewer.turn(b.dataset.turn, 90)));
+$('#spin').addEventListener('click', () => viewer.spin(!viewer.spinning));
+$('#reset3d').addEventListener('click', () => { viewer.spin(false); viewer.reset(); });
+$('#lattice').addEventListener('click', () => { lattice = !lattice; setStructure(); drawView(); });
+$('#zoom-in').addEventListener('click', () => { zoom = Math.min(2.2, zoom * 1.2); lewis.zoom(zoom); viewer.zoom(1.2); });
+$('#zoom-out').addEventListener('click', () => { zoom = Math.max(.6, zoom / 1.2); lewis.zoom(zoom); viewer.zoom(1 / 1.2); });
+$('#expand').addEventListener('click', () => {
+  const wrap = $('.stage-wrap'), on = !wrap.classList.contains('full');
+  wrap.classList.toggle('full', on); document.body.classList.toggle('no-scroll', on);
+  $('#expand').setAttribute('aria-expanded', String(on));
+  setTimeout(() => viewer.redraw(), 60);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.stage-wrap').classList.contains('full')) $('#expand').click(); });
+$('#quiz-next').addEventListener('click', () => { quizIndex++; answered = false; quiz(); });
+$('#cation').addEventListener('change', salt); $('#anion').addEventListener('change', salt);
+
+// enlace directo a un composto: ?composto=CO₂
+const wanted = new URLSearchParams(location.search).get('composto');
+if (wanted) for (const [k, list] of Object.entries(families)) list.forEach((f, i) => f.examples.forEach((ex, j) => { if (ex.f === wanted) { branch = k; familyIndex = i; exampleIndex = j; } }));
+onChange(draw);
+render();

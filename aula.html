@@ -1,19 +1,75 @@
 <!doctype html>
-<html lang="gl">
+<html lang="gl" data-theme="night">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="WAIRUA × PERDOURO: ciencia para explorar, experimentar e aprender en galego e castelán.">
+<meta name="description" content="Aula WAIRUA × PERDOURO: apps interactivas, animacións, vídeos e tarefas para alumnado, docentes e familias.">
 <title>Aula · WAIRUA × PERDOURO</title>
-<link rel="icon" href="assets/marca/wairua-w.webp"><link rel="stylesheet" href="css/site.css?v=20261205e">
-<script type="module" src="js/site.js?v=chem-atlas-6"></script>
+<link rel="icon" href="assets/marca/wairua-w.webp">
+<link rel="stylesheet" href="css/site.css?v=2">
+<script type="module" src="js/aula.js?v=2"></script>
 </head>
 <body>
-<a class="skip" href="#contido" data-i18n="skip">Saltar ao contido</a>
-<header class="header"><a class="brand" href="index.html"><img src="assets/marca/wairua-w.webp" width="40" height="32" alt="">WAIRUA <span>×</span> PERDOURO</a><nav aria-label="Navegación"><a href="#explorar" data-i18n="explore">Explorar</a><a href="#proxecto" data-i18n="project">O proxecto</a><a href="legal.html" data-i18n="legal">Información legal</a></nav><div class="langs" role="group" aria-label="Idioma"><button type="button" data-lang="gl" aria-pressed="true">GL</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div></header>
-<main id="contido">
-<section class="section route" id="explorar" aria-labelledby="explore-title"><p class="eyebrow" data-i18n="choose">O teu camiño</p><h2 id="explore-title" data-i18n="who">Quen es?</h2><div class="choices" role="group" aria-label="Perfil"><button type="button" class="choice" data-role="student" aria-pressed="false"><strong data-i18n="student">Son alumno/a</strong><small data-i18n="studentHint">Explorar e practicar</small></button><button type="button" class="choice" data-role="teacher" aria-pressed="false"><strong data-i18n="teacher">Son docente</strong><small data-i18n="teacherHint">Preparar unha clase</small></button><button type="button" class="choice" data-role="family" aria-pressed="false"><strong data-i18n="family">Son familia</strong><small data-i18n="familyHint">Aprender na casa</small></button></div>
-<div id="path" class="path" hidden><p id="path-intro"></p><h3 data-i18n="course">Escolle curso</h3><div class="pills" id="courses" role="group" aria-label="Curso"></div><div id="subjects" hidden><h3 data-i18n="subject">Materia</h3><div class="pills" role="group" aria-label="Materia"><button type="button" class="pill" data-subject="chemistry" aria-pressed="true" data-i18n="chemistry">Química</button><button type="button" class="pill" data-subject="genetics" aria-pressed="false" data-i18n="genetics">Xenética</button><button type="button" class="pill" data-subject="math" aria-pressed="false" data-i18n="math">Matemáticas</button><button type="button" class="pill" data-subject="other" aria-pressed="false" data-i18n="others">Outras materias</button></div></div><div id="resources" class="resources" aria-live="polite"></div></div></section>
-<section class="section characters" aria-labelledby="friends"><p class="eyebrow" data-i18n="guide">Acompáñante</p><h2 id="friends" data-i18n="friends">Tres formas de mirar</h2><div class="grid"><article class="card character"><img src="assets/mascotas/spot-transparente.png" loading="lazy" alt="Spot, can explorador"><div><h3>Spot</h3><p data-i18n="spot">Explora o que hai arredor e fai a primeira pregunta.</p></div></article><article class="card character"><img src="assets/mascotas/neko-transparente.png" loading="lazy" alt="Neko, gato investigador"><div><h3>Neko</h3><p data-i18n="neko">Observa os detalles, busca patróns e contrasta ideas.</p></div></article><article class="card character"><img src="assets/mascotas/sofia-transparente.png" loading="lazy" alt="SofIA, personaxe ilustrada"><div><h3>SofIA</h3><p data-i18n="sofia">Axúdache a explicar o aprendido coas túas palabras.</p></div></article></div></section>
-<section id="proxecto" class="section project"><div><p class="eyebrow">WAIRUA × PERDOURO</p><h2 data-i18n="projectTitle">Aprender tamén fóra da pantalla</h2><p data-i18n="projectBody">Este proxecto educativo de WAIRUA parte de Burela e da curiosidade do alumnado. Combina explicacións visuais, actividades interactivas e exercicios imprimibles para explorar a ciencia, a tecnoloxía e a IA. As solucións están separadas para deixar espazo a pensar, probar e equivocarse. O acceso é público, gratuíto e sen rexistro.</p><p data-i18n="projectStatus">O proxecto está en construción. O primeiro exemplo interactivo é formulación de 1.º de Bacharelato. Os demais cursos e materias irán incorporando contidos.</p></div></section>
-</main><footer class="footer"><strong>WAIRUA × PERDOURO</strong><div><a href="legal.html" data-i18n="legal">Información legal</a><a href="legal.html#privacidade" data-i18n="privacy">Privacidade</a><a href="legal.html#cookies">Cookies</a></div><p data-i18n="footer">Un proxecto de WAIRUA. Burela, Galicia.</p></footer>
-</body></html>
+<main id="contido" class="page">
+  <section class="aula-hero">
+    <div>
+      <h1 data-t="title">Que imos descubrir hoxe?</h1>
+      <p class="lede" data-t="lede">Apps para experimentar, animacións que explican paso a paso e tarefas para facer en papel.</p>
+      <div class="who">
+        <span class="who-label" id="who-label" data-t="who">Entro como</span>
+        <div class="roles" role="group" aria-labelledby="who-label">
+          <button type="button" data-role="student"><strong data-t="student">Alumnado</strong><span data-t="studentHint">Explorar e practicar</span></button>
+          <button type="button" data-role="teacher"><strong data-t="teacher">Docente</strong><span data-t="teacherHint">Preparar a clase</span></button>
+          <button type="button" data-role="family"><strong data-t="family">Familia</strong><span data-t="familyHint">Acompañar na casa</span></button>
+        </div>
+        <p class="role-note" id="role-note" aria-live="polite"></p>
+      </div>
+    </div>
+    <figure style="margin:0">
+      <img class="logo-night" src="assets/mascotas/equipo-portada.png" width="1536" height="1024" alt="" data-t-alt="teamAlt">
+      <img class="logo-day" src="assets/mascotas/sofia-transparente.png" width="1254" height="1254" alt="" data-t-alt="teamAlt" style="max-height:420px;object-fit:contain">
+    </figure>
+  </section>
+
+  <div class="course-bar">
+    <label for="course" data-t="course">Curso</label>
+    <select id="course"></select>
+    <nav class="jump" aria-label="Seccións"><a href="#apps" data-t="navApps">Apps</a><a href="#animacions" data-t="navAnim">Animacións</a><a href="#videos" data-t="navVideos">Vídeos</a><a href="#tarefas" data-t="navTasks">Tarefas</a></nav>
+  </div>
+
+  <section class="block" id="apps" aria-labelledby="apps-title">
+    <div class="block-head"><h2 id="apps-title" data-t="appsTitle">Apps interactivas</h2><p data-t="appsText">Toca, xira e equivócate sen medo: cada app explica o que pasa mentres experimentas.</p></div>
+    <div class="apps" id="app-list"></div>
+  </section>
+
+  <section class="block" id="animacions" aria-labelledby="anim-title">
+    <div class="block-head"><h2 id="anim-title" data-t="animTitle">Animacións</h2><p data-t="animText">Procesos que se entenden mellor vendo como cambian. Cada unha abre a parte exacta da app.</p></div>
+    <div class="anim-list" id="anim-list"></div>
+  </section>
+
+  <section class="block" id="videos" aria-labelledby="videos-title">
+    <div class="block-head"><h2 id="videos-title" data-t="videosTitle">Vídeos formativos</h2><p data-t="videosText">Estamos gravando os primeiros vídeos. Aparecerán aquí cando estean listos.</p></div>
+    <div class="videos" id="video-list"></div>
+  </section>
+
+  <section class="block" id="tarefas" aria-labelledby="tasks-title">
+    <div class="block-head"><h2 id="tasks-title" data-t="tasksTitle">Tarefas para facer en papel</h2><p id="tasks-text"></p></div>
+    <table class="tasks"><thead><tr><th scope="col" data-t="colTask">Tarefa</th><th scope="col" data-t="colTime">Tempo</th><th scope="col" data-t="colFiles">Descargas</th></tr></thead><tbody id="task-list"></tbody></table>
+  </section>
+
+  <section class="block" aria-labelledby="friends-title">
+    <div class="block-head"><h2 id="friends-title" data-t="friendsTitle">Spot, Neko e SofIA</h2><p data-t="friendsText">Aparecen nas apps e nas tarefas. Cada un propón unha forma de mirar.</p></div>
+    <div class="friends">
+      <article class="friend"><img src="assets/mascotas/spot-transparente.png" alt="" width="96" height="96"><div><h3>Spot</h3><p data-t="spot">Explora o que hai arredor e fai a primeira pregunta.</p></div></article>
+      <article class="friend"><img src="assets/mascotas/neko-transparente.png" alt="" width="96" height="96"><div><h3>Neko</h3><p data-t="neko">Observa os detalles, busca patróns e contrasta ideas.</p></div></article>
+      <article class="friend"><img src="assets/mascotas/sofia-transparente.png" alt="" width="96" height="96"><div><h3>SofIA</h3><p data-t="sofia">Axúdache a explicar o aprendido coas túas palabras.</p></div></article>
+    </div>
+  </section>
+
+  <section class="block" id="proxecto" aria-labelledby="project-title">
+    <div class="block-head"><h2 id="project-title" data-t="projectTitle">Aprender tamén fóra da pantalla</h2></div>
+    <p data-t="projectBody"></p>
+    <p data-t="projectStatus" class="soft"></p>
+  </section>
+</main>
+</body>
+</html>

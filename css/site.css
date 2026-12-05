@@ -1,0 +1,61 @@
+:root {
+  color-scheme: dark;
+  font: 100%/1.55 system-ui, sans-serif;
+  color: #f4f5f2;
+  background: #080b0c;
+  --accent: #c4f6a0;
+  --muted: #becac5;
+  --border: #35423c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; top: .5rem; left: 1rem; padding: .5rem; background: #10191a; z-index: 4; }
+.skip:not(:focus) { clip-path: inset(50%); }
+.header, .section { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.header { min-height: 5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: .8rem; }
+.header a, .footer a { text-decoration: none; }
+.header a:hover, .footer a:hover { text-decoration: underline; }
+.brand { font-weight: 750; letter-spacing: .07em; }
+.brand span, .eyebrow { color: var(--accent); }
+nav, .langs { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.langs button, .dismiss { color: inherit; background: #11191a; border: 1px solid var(--border); border-radius: .4rem; padding: .4rem .65rem; }
+.langs [aria-pressed="true"] { color: #101a10; background: var(--accent); }
+.hero { position: relative; overflow: hidden; min-height: min(78svh, 52rem); display: grid; place-items: center; text-align: center; padding: 5rem 1rem; background: radial-gradient(ellipse at 50% 105%, #203c31, transparent 62%); border-block: 1px solid var(--border); }
+.hero-copy { position: relative; max-width: 46rem; }
+.eyebrow { text-transform: uppercase; font-weight: 700; letter-spacing: .18em; font-size: .82rem; }
+h1 { font-size: clamp(2.6rem, 8vw, 6.5rem); letter-spacing: -.065em; line-height: .98; margin: .25em 0; white-space: pre-line; }
+.hero-copy > p:not(.eyebrow) { color: var(--muted); font-size: clamp(1rem, 2.8vw, 1.3rem); max-width: 34rem; margin-inline: auto; }
+.primary { display: inline-flex; gap: .75rem; background: var(--accent); color: #101a10; padding: .8rem 1.3rem; text-decoration: none; border-radius: 2rem; font-weight: 750; }
+.intro { position: absolute; inset: 0; pointer-events: none; animation: reveal 4s both; }
+.intro::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 22% 30%, #c4f6a0 0 1px, transparent 3px), radial-gradient(circle at 72% 21%, #c4f6a0 0 1px, transparent 3px), radial-gradient(circle at 84% 73%, #c4f6a0 0 2px, transparent 4px), radial-gradient(ellipse at center, #446f54, transparent 65%); animation: drift 4s both; }
+.intro img { position: absolute; object-fit: cover; }
+.intro-coast { inset: 0; width: 100%; height: 100%; opacity: .16; }
+.intro-spot { bottom: 1rem; right: 3%; height: 32%; max-width: 23%; opacity: .28; border-radius: .8rem; }
+.intro-mark { top: 5%; left: calc(50% - 2rem); width: 4rem; height: 4rem; border-radius: 1rem; }
+.dismiss { position: absolute; z-index: 1; bottom: .75rem; right: .75rem; }
+@keyframes reveal { 0%, 100% { opacity: 0; } 30%, 75% { opacity: 1; } }
+@keyframes drift { from { transform: scale(.9); } to { transform: scale(1.12); } }
+.section { padding-block: 2.5rem; }
+h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-block: 0 .6em; }
+.filters, .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .85rem; }
+.filters label { display: grid; gap: .3rem; }
+.filters input, .filters select { min-width: 0; width: 100%; background: #11191a; color: inherit; border: 1px solid var(--border); border-radius: .5rem; padding: .55rem; }
+.card { border: 1px solid var(--border); border-radius: .8rem; background: #101819; padding: 1rem; }
+.card h3 { margin: 0; }
+.card p, .footer p, #count { color: var(--muted); }
+.card p:last-child { margin-bottom: 0; }
+.footer { border-top: 1px solid var(--border); }
+.footer a + a { margin-inline-start: 1rem; }
+@media (max-width: 42rem) {
+  .header nav { order: 1; width: 100%; }
+  .hero { min-height: 32rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro, .dismiss { display: none; }
+}
+.brand { display: inline-flex; gap: .45rem; align-items: center; }
+.brand img, .intro .intro-mark { object-fit: contain; }

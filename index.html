@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="gl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aula aberta de ciencia, tecnoloxía e intelixencia artificial en Burela.">
+  <title>WAIRUA × PERDOURO</title>
+  <link rel="icon" href="assets/marca/wairua-w.webp">
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contido" data-t="skip">Saltar ao contido</a>
+  <header class="header">
+    <a class="brand" href="#inicio"><img src="assets/marca/wairua-w.webp" alt="" width="34" height="24">WAIRUA <span>×</span> PERDOURO</a>
+    <nav aria-label="Navegación principal" data-label="navigation">
+      <a href="#aula" data-t="classroom">Aula</a>
+      <a href="#comunidade" data-t="community">Comunidade</a>
+      <a href="#proxecto" data-t="project">Proxecto</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Idioma">
+      <button type="button" lang="gl" aria-label="Galego" aria-pressed="true" data-lang="gl">GL</button>
+      <button type="button" lang="es" aria-label="Castellano" aria-pressed="false" data-lang="es">ES</button>
+    </div>
+  </header>
+  <main id="contido">
+    <section class="hero" id="inicio" aria-labelledby="title">
+      <div class="intro" hidden aria-hidden="true">
+        <img class="intro-coast" src="assets/localizaciones/burela-portada.webp" alt="">
+        <img class="intro-spot" src="assets/mascotas/spot-intro.webp" alt="">
+        <img class="intro-mark" src="assets/marca/wairua-w.webp" alt="">
+      </div>
+      <button type="button" class="dismiss" hidden data-t="dismiss">Saltar a introdución</button>
+      <div class="hero-copy">
+        <p class="eyebrow" data-t="eyebrow">Aula aberta · Burela</p>
+        <h1 id="title" data-t="hero">Da curiosidade<br>ao descubrimento.</h1>
+        <p data-t="subtitle">Explora a ciencia, a tecnoloxía e a intelixencia artificial en ESO, Bacharelato e FP.</p>
+        <a class="primary" href="#aula" data-t="start">Comezar <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="section" id="aula" aria-labelledby="aula-title">
+      <h2 id="aula-title" data-t="classroom">Aula</h2>
+      <form class="filters" role="search" aria-label="Catálogo">
+        <label><span data-t="search">Buscar recursos</span><input type="search" name="query"></label>
+        <label><span data-t="level">Nivel</span><select name="level"></select></label>
+        <label><span data-t="subject">Materia</span><select name="subject"></select></label>
+        <label><span data-t="difficulty">Dificultade</span><select name="difficulty"></select></label>
+        <label><span data-t="duration">Duración</span><select name="duration"></select></label>
+        <label><span data-t="mode">Modalidade</span><select name="mode"></select></label>
+      </form>
+      <p id="count" role="status"></p>
+      <div class="grid" id="catalog"></div>
+      <noscript>Activa JavaScript para consultar o catálogo e cambiar de idioma.</noscript>
+    </section>
+    <section class="section" id="comunidade" aria-labelledby="community-title">
+      <h2 id="community-title" data-t="community">Comunidade</h2>
+      <div class="grid">
+        <article class="card"><h3 data-t="teachers">Docentes</h3><p data-t="teacherCopy">Guías e materiais de aula en preparación.</p></article>
+        <article class="card"><h3 data-t="families">Familias</h3><p data-t="familyCopy">Propostas para acompañar a aprendizaxe na casa en preparación.</p></article>
+        <article class="card"><h3 data-t="news">Novidades</h3><p data-t="newsCopy">As novidades do proxecto aparecerán aquí.</p></article>
+      </div>
+    </section>
+    <section class="section" id="proxecto" aria-labelledby="project-title">
+      <h2 id="project-title" data-t="project">Proxecto</h2>
+      <p data-t="projectCopy">WAIRUA × PERDOURO é unha aula dixital aberta e gratuíta, sen rexistro.</p>
+      <div class="grid">
+        <article class="card"><h3>Spot</h3><p data-t="spot">O explorador.</p></article>
+        <article class="card"><h3>Neko</h3><p data-t="neko">O investigador.</p></article>
+        <article class="card"><h3>SofIA</h3><p data-t="sofia">Unha compañeira ficticia de aprendizaxe.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="section footer"><a href="#inicio">WAIRUA × PERDOURO</a><a href="#legal" data-t="privacy">Privacidade</a><p id="legal" data-t="privacyCopy">Esta versión non usa contas, publicidade, analítica nin gardado de preferencias. Os recursos cárganse desde o mesmo sitio.</p></footer>
+</body>
+</html>

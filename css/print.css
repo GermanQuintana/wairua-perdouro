@@ -1,0 +1,6 @@
+:root { font: 1.05rem/1.6 system-ui, sans-serif; color: #17231d; background: #fff; }
+body { margin: 0 auto; max-width: 46rem; padding: 1.5rem; }
+a { color: #174e34; }
+button { font: inherit; margin-inline-start: .7rem; }
+li { margin-block: .7rem; }
+@media print { nav { display: none; } body { padding: 0; } }

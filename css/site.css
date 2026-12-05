@@ -44,3 +44,6 @@
 @media(prefers-reduced-motion:reduce){.landing-animating .landing-member{display:none}.landing-animating .landing-team{animation:none}.landing-animating .landing-light{animation:none}.route .choice{transition:none}}
 .landing-scene{height:clamp(12rem,31vh,24rem)}
 @media(max-width:780px){.landing-scene{height:clamp(11rem,30vh,20rem)}}
+.characters .character{min-height:32rem}
+.characters .character img{height:clamp(20rem,28vw,26rem)}
+@media(max-width:780px){.characters .character{min-height:29rem}.characters .character img{height:23rem}}

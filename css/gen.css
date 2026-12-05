@@ -1,0 +1,85 @@
+/* Do ADN á proteína */
+.nt .base { stroke: rgb(0 0 0 / .35); stroke-width: 1; stroke-linejoin: round; }
+.nt .sugar { fill: #c3ccd5; stroke: rgb(0 0 0 / .35); }
+.nt .sugar.ribose { fill: #f1d9ff; }
+.nt .oh { fill: #fff; stroke: #222; stroke-width: .8; }
+.nt .phosphate { fill: #ffd36e; stroke: rgb(0 0 0 / .35); }
+.nt.current .base { stroke: var(--ink); stroke-width: 2.5; }
+.nt.wrong .base { stroke: var(--bad); stroke-width: 2.5; }
+.base-letter { text-anchor: middle; font: 800 13px var(--text); fill: #0b141c; pointer-events: none; }
+.backbone { stroke: var(--ink-faint); stroke-width: 3; fill: none; }
+.backbone.rna { stroke: color-mix(in srgb, var(--accent) 70%, var(--ink-faint)); }
+.end { font: 700 14px var(--text); fill: var(--ink-soft); }
+.rna-end { fill: var(--accent); text-anchor: end; }
+.slot { fill: none; stroke: var(--line-strong); stroke-dasharray: 5 5; }
+.slot-q { text-anchor: middle; font: 700 22px var(--display); fill: var(--ink-faint); }
+
+.pieces { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 860px) { .pieces { grid-template-columns: 1fr; } }
+.piece-demo svg { width: 100%; height: auto; }
+.piece-demo .chips { margin-top: .6rem; }
+.piece-demo p { margin: .8rem 0 0; min-height: 3em; }
+.base-chip { min-width: 2.8rem; font-family: var(--mono); font-size: 1.05rem; border-color: var(--b); color: var(--ink); }
+.base-chip:hover { background: var(--b); color: #0b141c; border-color: var(--b); }
+.piece-facts { margin: 0; display: grid; gap: 1rem; }
+.piece-facts dt { font: 650 1.1rem/1.2 var(--display); }
+.piece-facts dd { margin: .2rem 0 0; color: var(--ink-soft); }
+
+.compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (max-width: 900px) { .compare { grid-template-columns: 1fr; } }
+.cmp { border: 1px solid var(--line); border-radius: var(--radius-l); padding: 1.2rem; background: var(--raise); }
+.cmp.mrna { border-color: var(--accent); }
+.cmp .mini { width: 100%; height: 140px; }
+.cmp h3 { font-size: 1.9rem; margin: .4rem 0 0; }
+.cmp > p { margin: 0 0 .8rem; }
+.cmp dl { margin: 0; display: grid; gap: .55rem; }
+.cmp dt { font-size: .8rem; color: var(--ink-faint); }
+.cmp dd { margin: 0; font-weight: 600; }
+.codon-bracket { fill: none; stroke: var(--accent); stroke-width: 2; }
+
+.chain-controls { display: flex; flex-wrap: wrap; gap: .7rem; align-items: center; margin-bottom: 1rem; }
+.toggle { display: inline-flex; gap: .4rem; align-items: center; font-size: .95rem; }
+.toggle input { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+.scroller { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--raise); scrollbar-color: var(--line-strong) transparent; }
+.scroller svg { display: block; height: auto; max-width: none; }
+.codon-band { fill: var(--accent); fill-opacity: .07; }
+.codon-band.alt { fill-opacity: .14; }
+.codon-band.active { fill-opacity: .32; }
+.codon-label { text-anchor: middle; font: 700 14px var(--mono); fill: var(--accent); letter-spacing: .08em; }
+.aa-label { text-anchor: middle; font: 700 14px var(--text); fill: var(--ink); }
+.aa-label.stop { fill: var(--bad); }
+
+.scene-wrap { border: 1px solid var(--line); border-radius: var(--radius-l); background: var(--raise); overflow: hidden; }
+.scene-wrap .scroller { border: 0; border-radius: 0; border-block: 1px solid var(--line); }
+.scene-wrap .toolbar { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .8rem; }
+.scene-wrap .tools { display: flex; gap: .45rem; align-items: center; flex-wrap: wrap; }
+.btn.small { padding: .42rem .85rem; font-size: .88rem; }
+#tx-reset, #tl-reset { margin-left: auto; }
+.choices { display: inline-flex; gap: .35rem; }
+.tool-label { font-weight: 700; }
+.readout { padding: .8rem 1rem; }
+.readout p { margin: 0 0 .3rem; max-width: none; }
+.readout .seq { font-family: var(--mono); letter-spacing: .06em; color: var(--accent); word-break: break-all; }
+#tx-msg, #tl-msg { color: var(--ink-soft); min-height: 1.6em; }
+.polymerase { fill: var(--accent); fill-opacity: .1; stroke: var(--accent); stroke-opacity: .5; stroke-dasharray: 6 6; }
+.pol-label { text-anchor: middle; font: 700 13px var(--text); fill: var(--accent); }
+.ribo { fill: var(--accent); fill-opacity: .12; stroke: var(--accent); stroke-opacity: .55; }
+.ribo.small { fill-opacity: .2; }
+.trna-body { fill: color-mix(in srgb, var(--accent) 35%, var(--raise)); stroke: var(--accent); stroke-width: 1.5; }
+.anticodon { font: 700 12px var(--mono); fill: var(--ink-soft); }
+.aa { stroke: rgb(0 0 0 / .4); }
+.aa-text { text-anchor: middle; font: 800 10.5px var(--text); fill: #0b141c; }
+.peptide { stroke: var(--ink-soft); stroke-width: 3; }
+.stop-label { text-anchor: middle; font: 800 18px var(--display); fill: var(--bad); }
+
+.code-table { margin-top: 1rem; border: 1px solid var(--line); border-radius: var(--radius-m); padding: .8rem 1rem; }
+.code-table summary { cursor: pointer; font-weight: 700; }
+.gcode { border-collapse: collapse; margin-top: .8rem; font-size: .85rem; width: 100%; }
+.gcode th { color: var(--accent); font-family: var(--mono); padding: .3rem; }
+.gcode td { border: 1px solid var(--line); padding: .3rem .4rem; vertical-align: top; }
+.gcode span { display: block; font-family: var(--mono); padding: .05rem .25rem; border-radius: 4px; }
+.gcode span b { font-family: var(--text); }
+.gcode span.stop b { color: var(--bad); }
+.gcode span.on { background: var(--accent); color: var(--on-accent); }
+.gcode span.on b { color: inherit; }
+.peptide.thin { stroke-width: 2; stroke-dasharray: 3 4; }

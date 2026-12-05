@@ -1,4 +1,80 @@
-<!doctype html><html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Do ADN á proteína · WAIRUA × PERDOURO</title><link rel="icon" href="../assets/marca/wairua-w.webp"><link rel="stylesheet" href="../css/site.css?v=20261205e"><script type="module" src="../js/genetics.js?v=20261205c"></script></head><body><a class="skip" href="#lesson" data-g="skip">Saltar ao contido</a><header class="header"><a class="brand" href="../index.html"><img src="../assets/marca/wairua-w.webp" width="40" height="32" alt="">WAIRUA <span>×</span> PERDOURO</a><nav><a href="../aula.html#explorar" id="back" data-g="back">Volver á aula</a></nav><div class="langs" role="group" aria-label="Idioma"><button type="button" data-lang="gl" aria-pressed="true">GL</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div></header><main class="lesson section" id="lesson"><p class="eyebrow" data-g="level">1.º Bacharelato · Bioloxía</p><h1 data-g="title">Do ADN á proteína</h1><p class="lede" data-g="lead">O ADN garda información. O ARN mensaxeiro cópiaa e o ribosoma le tripletes para construír proteínas.</p>
-<section class="learning-lab"><h2 data-g="bases">As bases e as súas parellas</h2><p data-g="baseNames">A: adenina · T: timina · C: citosina · G: guanina · U: uracilo. A e G son purinas; C, T e U son pirimidinas.</p><div class="base-pairs"><article class="card lab-panel"><h3>ADN</h3><div class="pair"><span class="base a">A</span><span class="bond-dots">··</span><span class="base t">T</span></div><div class="pair"><span class="base c">C</span><span class="bond-dots">···</span><span class="base g">G</span></div><p data-g="dna">Adenina–timina: dous enlaces de hidróxeno. Citosina–guanina: tres. Cada nucleótido inclúe base, azucre e fosfato.</p></article><article class="card lab-panel"><h3>ARN</h3><div class="pair"><span class="base a">A</span><span class="bond-dots">··</span><span class="base u">U</span></div><div class="pair"><span class="base c">C</span><span class="bond-dots">···</span><span class="base g">G</span></div><p data-g="rna">O ARN usa uracilo (U) no lugar da timina (T). O ARNm transporta a secuencia transcrita para a súa tradución.</p></article></div><p data-g="pairNote">Os puntos representan enlaces de hidróxeno entre bases complementarias; no ARN a parella A–U pode formarse ao dobrarse a molécula. O ARNm adoita ser monocatenario.</p></section>
-<section class="learning-lab"><h2 data-g="transcription">Laboratorio de transcrición</h2><p data-g="direction">Le a cadea molde de ADN de 3′ a 5′ e constrúe o ARNm complementario de 5′ a 3′.</p><div class="pills" id="templates" role="group" aria-label="Cadea molde"></div><div class="gene-flow"><div><strong data-g="template">ADN molde</strong><p id="dna-sequence" class="sequence"></p></div><div aria-hidden="true">↓</div><div><strong data-g="message">ARN mensaxeiro</strong><p id="rna-sequence" class="sequence"></p></div><div aria-hidden="true">↓</div><div><strong data-g="codon">Codón e tradución</strong><p id="protein" class="sequence"></p></div></div><p id="prompt" role="status" aria-live="polite"></p><div class="pills" id="base-choices" role="group" aria-label="Elixe a base do ARN"><button type="button" data-base="A" class="pill">A</button><button type="button" data-base="U" class="pill">U</button><button type="button" data-base="C" class="pill">C</button><button type="button" data-base="G" class="pill">G</button></div><p id="feedback" role="status" aria-live="polite"></p><button id="restart" type="button" class="pill" data-g="restart">Comezar de novo</button></section>
-<aside class="offline"><div><h2 data-g="paperTitle">Practica en papel</h2><p data-g="paper">Exercicios para transcribir cadeas molde, localizar codóns e distinguir ADN e ARN. Solucións en PDF protexido para familias.</p><p data-g="time">Tempo dixital: 10 min · Tempo en papel: 20 min</p></div><div class="download"><a href="../descargas/xenetica-ejercicios.pdf" data-g="download">Descargar exercicios</a></div></aside><p class="sources"><a href="https://www.ncbi.nlm.nih.gov/books/NBK26887/">From DNA to RNA · NCBI</a> · <a href="https://www.ncbi.nlm.nih.gov/books/NBK26829/">From RNA to Protein · NCBI</a></p></main><footer class="footer"><a href="../legal.html" id="legal-link" data-g="legal">Información legal</a></footer></body></html>
+<!doctype html>
+<html lang="gl" data-theme="night">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do ADN á proteína · WAIRUA × PERDOURO</title>
+<link rel="icon" href="../assets/marca/wairua-w.webp">
+<link rel="stylesheet" href="../css/site.css?v=2"><link rel="stylesheet" href="../css/gen.css?v=2">
+<script type="module" src="../js/genetics.js?v=2"></script>
+</head>
+<body class="gen">
+<main id="contido" class="page">
+  <section class="lesson-hero">
+    <div>
+      <p class="crumb"><span class="dot"></span><span data-t="level">Bioloxía, 1.º de Bacharelato</span></p>
+      <h1 data-t="title">Do ADN á proteína</h1>
+      <p class="lede" data-t="lead">Un xene é unha receita escrita con catro letras. A célula cópiaa en ARN mensaxeiro e o ribosoma lea de tres en tres para unir aminoácidos.</p>
+      <nav class="lesson-nav" aria-label="Partes da lección"><a href="#pezas" data-t="navPieces">As pezas</a><a href="#diferenzas" data-t="navDiff">ADN, ARN e ARNm</a><a href="#cadea" data-t="navChain">A cadea</a><a href="#transcricion" data-t="navTx">Transcrición</a><a href="#traducion" data-t="navTl">Tradución</a><a href="#tarefa" data-t="navTask">Tarefa</a></nav>
+    </div>
+    <img class="mascot" src="../assets/mascotas/sofia-transparente.png" alt="" width="170" height="170">
+  </section>
+
+  <section class="block" id="pezas" aria-labelledby="pieces-title">
+    <div class="block-head"><h2 id="pieces-title" data-t="piecesTitle">Pezas que só encaixan cunha parella</h2><p data-t="piecesIntro">Cada nucleótido ten tres partes: un fosfato, un azucre e unha base. As bases enfróntanse e únense con enlaces de hidróxeno. Aquí cada saínte é un enlace: A e T teñen 2, G e C teñen 3. Por iso A non pode emparellarse con C.</p></div>
+    <div class="pieces">
+      <div class="panel piece-demo">
+        <svg id="pair-demo" viewBox="0 0 400 230" role="img"></svg>
+        <div class="chips" role="group" data-t-aria="tryGroup" id="try"></div>
+        <p id="try-msg" class="soft" aria-live="polite"></p>
+      </div>
+      <dl class="piece-facts" id="facts"></dl>
+    </div>
+  </section>
+
+  <section class="block" id="diferenzas" aria-labelledby="diff-title">
+    <div class="block-head"><h2 id="diff-title" data-t="diffTitle">ADN, ARN e ARNm: parentes, non xemelgos</h2><p data-t="diffIntro">ARN é unha familia de moléculas. O ARN mensaxeiro (ARNm) é un dos seus membros: a copia dun xene que viaxa ata o ribosoma.</p></div>
+    <div class="compare" id="compare"></div>
+  </section>
+
+  <section class="block" id="cadea" aria-labelledby="chain-title">
+    <div class="block-head"><h2 id="chain-title" data-t="chainTitle">Unha cadea longa, lida por tripletes</h2><p data-t="chainIntro">A cadea de arriba é a codificante (5′→3′) e a de abaixo, a molde (3′→5′). Cada grupo de tres letras da codificante corresponde a un codón do ARNm.</p></div>
+    <div class="chain-controls"><div class="chips" role="group" data-t-aria="geneGroup" id="genes"></div><button type="button" class="btn small" id="random" data-t="random">Xerar outro xene</button><label class="toggle"><input type="checkbox" id="show-codons" checked> <span data-t="showCodons">Marcar tripletes</span></label></div>
+    <div class="scroller"><svg id="chain" role="img"></svg></div>
+    <p class="note" data-t="chainNote">Empeza sempre por ATG (no ARNm, AUG: metionina) e remata nun codón de parada (TAA, TAG ou TGA).</p>
+  </section>
+
+  <section class="block" id="transcricion" aria-labelledby="tx-title">
+    <div class="block-head"><h2 id="tx-title" data-t="txTitle">Transcrición: do ADN ao ARNm</h2><p data-t="txIntro">A ARN polimerase abre a dobre hélice e le a cadea molde. Por cada base coloca o ribonucleótido complementario (con U no lugar de T). O ARNm sae da burbulla e o ADN volve pecharse.</p></div>
+    <div class="scene-wrap">
+      <div class="toolbar">
+        <div class="switch" role="group" data-t-aria="modeGroup"><button type="button" data-txmode="auto" data-t="modeAuto">Animación</button><button type="button" data-txmode="manual" data-t="modeManual">Faino ti</button></div>
+        <div class="tools" data-txfor="auto"><button type="button" class="btn small" id="tx-play" data-t="play">Reproducir</button><button type="button" class="btn small" id="tx-step" data-t="step">Paso a paso</button></div>
+        <div class="tools" data-txfor="manual" hidden><span class="tool-label" id="tx-ask"></span><span id="tx-choices" class="choices"></span></div>
+        <button type="button" class="btn small" id="tx-reset" data-t="restart">Comezar de novo</button>
+      </div>
+      <div class="scroller" id="tx-scroll"><svg id="tx" role="img"></svg></div>
+      <div class="readout"><p><strong data-t="mrna">ARNm</strong> <span class="seq" id="tx-mrna"></span></p><p id="tx-msg" aria-live="polite"></p></div>
+    </div>
+  </section>
+
+  <section class="block" id="traducion" aria-labelledby="tl-title">
+    <div class="block-head"><h2 id="tl-title" data-t="tlTitle">Tradución: do ARNm á proteína</h2><p data-t="tlIntro">O ribosoma percorre o ARNm codón a codón. Cada ARNt leva un anticodón que encaixa co codón e trae o seu aminoácido. Os aminoácidos únense en cadea ata chegar a un codón de parada.</p></div>
+    <div class="scene-wrap">
+      <div class="toolbar"><button type="button" class="btn small" id="tl-play" data-t="play">Reproducir</button><button type="button" class="btn small" id="tl-step" data-t="stepCodon">Seguinte codón</button><button type="button" class="btn small" id="tl-reset" data-t="restart">Comezar de novo</button></div>
+      <div class="scroller" id="tl-scroll"><svg id="tl" role="img"></svg></div>
+      <div class="readout"><p><strong data-t="protein">Proteína</strong> <span class="seq" id="tl-protein"></span></p><p id="tl-msg" aria-live="polite"></p></div>
+    </div>
+    <details class="code-table"><summary data-t="codeTable">Táboa do código xenético</summary><div id="code-grid"></div><p class="soft" data-t="codeNote">Le a primeira base na esquerda, a segunda arriba e a terceira dentro de cada recadro. 61 codóns dan aminoácidos e 3 son de parada.</p></details>
+  </section>
+
+  <section class="block" id="tarefa">
+    <div class="offline">
+      <img src="../assets/mascotas/neko-transparente.png" alt="" width="90" height="90">
+      <div><h2 data-t="offlineTitle">Agora, en papel</h2><p data-t="offline">Transcribe, traduce e descobre que pasa cando muda unha soa letra. As solucións están na versión para docentes e familias.</p></div>
+      <div class="actions"><a class="btn btn-primary" id="dl-task" download data-t="taskPdf">Tarefa (PDF)</a><a class="btn" href="../tarefas/xenetica.html" data-t="taskOnline">Ver a tarefa en liña</a></div>
+    </div>
+    <p class="sources"><span data-t="sources">Fontes:</span> <a href="https://www.ncbi.nlm.nih.gov/books/NBK26887/">Alberts et al., From DNA to RNA (NCBI Bookshelf)</a>, <a href="https://www.ncbi.nlm.nih.gov/books/NBK26829/">From RNA to Protein (NCBI Bookshelf)</a>.</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* Trigonometría que se move: coseno cian, seno rosa, tanxente ámbar */
+:root { --cos: #3fd7ff; --sin: #ff5fa8; --tan: #ffb63f; --hyp: var(--ink); }
+:root[data-theme="day"] { --cos: #0a86b8; --sin: #c8236f; --tan: #a86200; }
+
+/* Para que serve */
+.uses { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.use { border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1.2rem; background: var(--raise); }
+.use svg { width: 46px; height: 46px; color: var(--accent); }
+.use:nth-child(2) svg { color: var(--cos); }
+.use:nth-child(3) svg { color: var(--tan); }
+.use:nth-child(4) svg { color: var(--sin); }
+.use h3 { font-size: 1.2rem; margin: .6rem 0 .3rem; }
+.use p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+
+/* Controis comúns */
+.graph-tools { display: flex; flex-wrap: wrap; gap: .8rem 1.2rem; align-items: center; margin-top: .8rem; }
+.angle-input { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .7rem; flex: 1 1 260px; font-weight: 600; font-size: .95rem; }
+.angle-input input[type="range"] { width: 100%; accent-color: var(--accent); }
+.angle-input output { font-family: var(--mono); min-width: 4.2ch; text-align: right; color: var(--accent); font-weight: 700; }
+.presets { margin-top: .8rem; }
+.presets .chip { font-family: var(--mono); font-size: .85rem; padding: .32rem .7rem; }
+.toggle { display: inline-flex; gap: .5rem; align-items: center; font-weight: 600; }
+.toggle input { accent-color: var(--cos); width: 1.1rem; height: 1.1rem; }
+.btn.small { padding: .5rem 1rem; font-size: .9rem; }
+
+/* Círculo unitario */
+.circle-lab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.2rem); align-items: start; }
+@media (max-width: 900px) { .circle-lab { grid-template-columns: 1fr; } }
+.graph-wrap { background: var(--raise); border: 1px solid var(--line); border-radius: var(--radius-l); padding: clamp(.8rem, 2vw, 1.3rem); }
+#unit { width: 100%; height: auto; display: block; touch-action: none; cursor: grab; }
+#unit:active { cursor: grabbing; }
+#unit .grid { stroke: var(--line); stroke-width: .006; }
+#unit .quad { fill: color-mix(in srgb, var(--accent) 9%, transparent); }
+#unit .axis { stroke: var(--ink-faint); stroke-width: .012; }
+#unit .ax-label { font: italic 600 .12px var(--text); fill: var(--ink-soft); }
+#unit .tick { font: 600 .085px var(--mono); fill: var(--ink-faint); }
+#unit .unit-circle { fill: none; stroke: var(--ink-soft); stroke-width: .014; }
+#unit .tan-axis { stroke: color-mix(in srgb, var(--tan) 45%, transparent); stroke-width: .008; stroke-dasharray: .04 .03; }
+#unit .ray { stroke: var(--tan); stroke-width: .01; opacity: .7; }
+#unit .seg { stroke-width: .03; stroke-linecap: round; }
+#unit .seg.cos { stroke: var(--cos); }
+#unit .seg.sin { stroke: var(--sin); }
+#unit .seg.tan { stroke: var(--tan); }
+#unit .radius { stroke: var(--ink); stroke-width: .018; stroke-linecap: round; }
+#unit .seg-label { font: 700 .095px var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: .025; stroke-linejoin: round; }
+#unit .seg-label.cos { fill: var(--cos); }
+#unit .seg-label.sin { fill: var(--sin); }
+#unit .seg-label.tan { fill: var(--tan); }
+#unit .seg-label.r { fill: var(--ink-soft); font-size: .08px; }
+#unit .arc { fill: none; stroke: var(--accent); stroke-width: .014; }
+#unit .theta { font: italic 700 .1px var(--text); fill: var(--accent); }
+#unit .halo { fill: color-mix(in srgb, var(--accent) 28%, transparent); }
+#unit .point { fill: var(--accent); stroke: var(--bg); stroke-width: .014; cursor: grab; }
+#unit .point:focus-visible { outline: none; stroke: var(--ink); stroke-width: .02; }
+#unit .p-label { font: 700 .085px var(--mono); fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: .025; }
+
+.formulas { display: grid; gap: .8rem; }
+.formulas h3 { font-size: 1.35rem; margin: 0 0 .2rem; }
+.f-row { border-left: 4px solid var(--c, var(--accent)); background: var(--raise); border-radius: 0 var(--radius-m) var(--radius-m) 0; padding: .8rem 1rem; display: grid; grid-template-columns: auto 1fr; gap: .1rem .8rem; align-items: baseline; }
+.f-row.cos { --c: var(--cos); } .f-row.sin { --c: var(--sin); } .f-row.tan { --c: var(--tan); } .f-row.pyth { --c: var(--accent); }
+.f-name { font: 700 1.25rem/1.2 var(--display); color: var(--c); white-space: nowrap; }
+.f-eq { font-size: 1.05rem; color: var(--ink-soft); }
+.f-eq b { color: var(--ink); font-variant-numeric: tabular-nums; white-space: pre; }
+.f-row p { grid-column: 1 / -1; margin: .25rem 0 0; color: var(--ink-soft); font-size: .93rem; }
+.f-row.pyth { grid-template-columns: 1fr; }
+.f-row.pyth .f-name { font-size: 1.1rem; }
+.pyth-bar { display: flex; height: 1.6rem; border-radius: 999px; overflow: hidden; background: var(--raise-2); margin-top: .45rem; }
+.pyth-bar i { display: grid; place-items: center; font: 700 .75rem var(--mono); font-style: normal; color: #0b141c; white-space: nowrap; overflow: hidden; transition: width .15s linear; }
+.pyth-bar .s { background: var(--sin); }
+.pyth-bar .c { background: var(--cos); }
+.quadrant { margin: 0; padding: .7rem 1rem; border: 1px dashed var(--line-strong); border-radius: var(--radius-m); font-size: .93rem; }
+.soft { color: var(--ink-soft); }
+.rad { margin: 0; font-size: .9rem; font-family: var(--mono); }
+
+/* Semellanza e torre */
+.sim-lab, .measure-lab { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+@media (max-width: 900px) { .sim-lab, .measure-lab { grid-template-columns: 1fr; } }
+#sim, #tower, #wave { width: 100%; height: auto; display: block; background: var(--raise); border: 1px solid var(--line); border-radius: var(--radius-l); }
+.sim-side { display: grid; gap: 1rem; }
+.sim-side .angle-input { grid-template-columns: 1fr auto; }
+.sim-side .angle-input input { grid-column: 1 / -1; grid-row: 2; }
+.ghost { fill: none; stroke: var(--line-strong); stroke-dasharray: 5 5; }
+.tri { fill: color-mix(in srgb, var(--accent) 10%, transparent); stroke: none; }
+.right-angle { fill: none; stroke: var(--ink-soft); stroke-width: 1.5; }
+.seg-px { stroke-width: 5; stroke-linecap: round; }
+.seg-px.cos { stroke: var(--cos); } .seg-px.sin { stroke: var(--sin); } .seg-px.hyp { stroke: var(--hyp); stroke-width: 3; }
+.arc-px { fill: none; stroke: var(--accent); stroke-width: 2.5; }
+.theta-px { font: italic 700 18px var(--text); fill: var(--accent); }
+.lab-px { font: 700 14px var(--text); fill: var(--ink-soft); paint-order: stroke; stroke: var(--raise); stroke-width: 4px; stroke-linejoin: round; }
+.lab-px.cos { fill: var(--cos); } .lab-px.sin { fill: var(--sin); } .lab-px.hyp { fill: var(--ink); }
+.lab-px.big { font: 700 22px var(--display); fill: var(--ink); }
+.ratios { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.ratios th, .ratios td { padding: .55rem .5rem; border-bottom: 1px solid var(--line); text-align: left; font-variant-numeric: tabular-nums; }
+.ratios th { font: 700 1.05rem var(--display); white-space: nowrap; }
+.ratios td:nth-child(2) { color: var(--ink-soft); font-size: .85rem; }
+.ratios td:last-child { text-align: right; }
+.ratios tr.sin th, .ratios tr.sin b { color: var(--sin); }
+.ratios tr.cos th, .ratios tr.cos b { color: var(--cos); }
+.ratios tr.tan th, .ratios tr.tan b { color: var(--tan); }
+
+/* Onda */
+.axis-px { stroke: var(--ink-faint); stroke-width: 1.5; }
+.tick-px { font: 600 14px var(--mono); fill: var(--ink-faint); text-anchor: middle; }
+.unit-px { fill: none; stroke: var(--ink-soft); stroke-width: 2; }
+.curve { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.curve.sin { stroke: var(--sin); } .curve.cos { stroke: var(--cos); opacity: .85; }
+.radius-px { stroke: var(--ink); stroke-width: 2.5; }
+.link { stroke: var(--sin); stroke-width: 1.5; stroke-dasharray: 4 5; opacity: .7; }
+.point-px { fill: var(--accent); stroke: var(--raise); stroke-width: 3; }
+.head { stroke: var(--raise); stroke-width: 2; }
+.head.sin { fill: var(--sin); } .head.cos { fill: var(--cos); }
+.wave-wrap .note { margin-top: 1.2rem; max-width: 72ch; }
+
+/* Torre */
+.ground { fill: color-mix(in srgb, var(--ok) 22%, var(--raise-2)); }
+.tower { fill: var(--raise-2); stroke: var(--ink-soft); stroke-width: 1.5; }
+.window { fill: color-mix(in srgb, var(--tan) 70%, transparent); }
+.person { fill: var(--accent); }
+.person-line { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.dash { stroke: var(--cos); stroke-width: 2; stroke-dasharray: 6 6; }
+.sight { stroke: var(--tan); stroke-width: 2.5; }
+.calc { background: var(--raise); border: 1px solid var(--line); border-radius: var(--radius-m); padding: 1rem 1.2rem; font-variant-numeric: tabular-nums; }
+.calc p { margin: .2rem 0; font-size: 1.05rem; }
+.calc b { color: var(--accent); font-size: 1.2rem; }
+.calc .soft { font-size: .9rem; margin-top: .7rem; }

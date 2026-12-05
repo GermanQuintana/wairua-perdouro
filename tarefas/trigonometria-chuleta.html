@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="gl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chuleta de trigonometría · WAIRUA × PERDOURO</title><link rel="icon" href="../assets/marca/wairua-w.webp"><link rel="stylesheet" href="../css/print.css?v=3"><script type="module" src="../js/handout.js?v=2"></script></head>
+<body class="math" data-level-gl="1.º Bacharelato" data-level-es="1.º Bachillerato" data-subject-gl="Matemáticas I · Chuleta de trigonometría" data-subject-es="Matemáticas I · Chuleta de trigonometría" data-mascot="spot" data-kind="sheet" style="font-size:9.4pt">
+<div class="bar"><a data-back href="../aula.html#tarefas">Volver á aula</a><button type="button" class="primary" data-print>Imprimir</button><a data-other href="?lang=es">Castellano</a></div>
+<article lang="gl">
+<section class="sheet">
+  <h1>Chuleta de trigonometría</h1>
+  <p class="intro">A trigonometría relaciona ángulos con distancias. Serve para medir o que non podes tocar (unha torre, a distancia a un barco) e para describir todo o que xira ou se repite (ondas, mareas, rodas). Non memorices: debuxa a circunferencia e le nela.</p>
+  <div class="cs-grid" style="margin-top:3mm">
+    <div class="card"><h2>A circunferencia de raio 1</h2><svg viewBox="-1.45 -1.32 2.95 2.62" class="cs-fig" aria-hidden="true">
+<g stroke="#cfd7df" stroke-width=".006"><line x1="-1" y1="-1.25" x2="-1" y2="1.25"/><line x1="-1.35" y1="-1" x2="1.35" y2="-1"/><line x1="-0.5" y1="-1.25" x2="-0.5" y2="1.25"/><line x1="-1.35" y1="-0.5" x2="1.35" y2="-0.5"/><line x1="0.5" y1="-1.25" x2="0.5" y2="1.25"/><line x1="-1.35" y1="0.5" x2="1.35" y2="0.5"/><line x1="1" y1="-1.25" x2="1" y2="1.25"/><line x1="-1.35" y1="1" x2="1.35" y2="1"/></g>
+<line x1="-1.38" y1="0" x2="1.42" y2="0" stroke="#4d5b69" stroke-width=".012"/><line x1="0" y1="1.28" x2="0" y2="-1.3" stroke="#4d5b69" stroke-width=".012"/>
+<text x="1.36" y="-.05" font-size=".1" font-style="italic" fill="#4d5b69">x</text><text x=".04" y="-1.2" font-size=".1" font-style="italic" fill="#4d5b69">y</text>
+<circle r="1" fill="none" stroke="#4d5b69" stroke-width=".012"/>
+<line x1="1" y1="-1.25" x2="1" y2="1.25" stroke="#a86200" stroke-width=".008" stroke-dasharray=".04 .03" opacity=".6"/>
+<line x1="0" y1="0" x2="1" y2="-0.700" stroke="#a86200" stroke-width=".01" stroke-dasharray=".03 .03"/>
+<line x1="1" y1="0" x2="1" y2="-0.700" stroke="#a86200" stroke-width=".03"/>
+<line x1="0" y1="0" x2="0.819" y2="0" stroke="#0a86b8" stroke-width=".03"/>
+<line x1="0.819" y1="0" x2="0.819" y2="-0.574" stroke="#c8236f" stroke-width=".03"/>
+<line x1="0" y1="0" x2="0.819" y2="-0.574" stroke="#0f1d2b" stroke-width=".016"/>
+<path d="M.2 0A.2 .2 0 0 0 0.164 -0.115" fill="none" stroke="#047a68" stroke-width=".012"/>
+<text x=".25" y="-.05" font-size=".09" fill="#047a68" font-style="italic">θ</text>
+<circle cx="0.819" cy="-0.574" r=".04" fill="#047a68"/>
+<text x="0.410" y=".12" font-size=".085" fill="#0a86b8" text-anchor="middle" font-weight="700">cos θ</text>
+<text x="0.779" y="-0.287" font-size=".085" fill="#c8236f" text-anchor="end" font-weight="700">sen θ</text>
+<text x="1.04" y="-0.350" font-size=".085" fill="#a86200" font-weight="700">tan θ</text>
+<text x="0.310" y="-0.337" font-size=".075" fill="#0f1d2b">1</text>
+<text x="0.839" y="-0.644" font-size=".075" fill="#0f1d2b" font-weight="700">P(cos θ, sen θ)</text>
+<text x="1.03" y=".1" font-size=".07" fill="#4d5b69">1</text><text x="-1.12" y=".1" font-size=".07" fill="#4d5b69">−1</text><text x=".03" y="-1.03" font-size=".07" fill="#4d5b69">1</text><text x=".03" y="1.1" font-size=".07" fill="#4d5b69">−1</text>
+<text x=".7" y="-.85" font-size=".085" fill="#4d5b69" font-weight="700">I  + + +</text><text x="-1.2" y="-.85" font-size=".085" fill="#4d5b69" font-weight="700">II  + − −</text>
+<text x="-1.2" y=".95" font-size=".085" fill="#4d5b69" font-weight="700">III  − − +</text><text x=".55" y=".95" font-size=".085" fill="#4d5b69" font-weight="700">IV  − + −</text>
+</svg>
+      <p class="formula-row"><b style="color:#0a86b8">cos θ = x</b> · <b style="color:#c8236f">sen θ = y</b> · <b style="color:#a86200">tan θ = y / x</b></p>
+      <p>Os números romanos son os cuadrantes; os signos, os de <b style="color:#c8236f">sen</b>, <b style="color:#0a86b8">cos</b> e <b style="color:#a86200">tan</b> en cada un.</p></div>
+    <div class="card"><h2>No triángulo rectángulo</h2><svg viewBox="0 0 300 165" class="cs-fig" aria-hidden="true">
+<path d="M20 145 L250 145 L250 30 Z" fill="#e3f5f1"/>
+<line x1="20" y1="145" x2="250" y2="145" stroke="#0a86b8" stroke-width="5" stroke-linecap="round"/>
+<line x1="250" y1="145" x2="250" y2="30" stroke="#c8236f" stroke-width="5" stroke-linecap="round"/>
+<line x1="20" y1="145" x2="250" y2="30" stroke="#0f1d2b" stroke-width="3" stroke-linecap="round"/>
+<path d="M238 145v-12h12" fill="none" stroke="#4d5b69" stroke-width="1.5"/>
+<path d="M60 145A40 40 0 0 0 55.8 127.1" fill="none" stroke="#047a68" stroke-width="2"/>
+<text x="66" y="139" font-size="15" fill="#047a68" font-style="italic" font-weight="700">θ</text>
+<text x="135" y="161" font-size="13" fill="#0a86b8" text-anchor="middle" font-weight="700">cateto contiguo</text>
+<text x="256" y="92" font-size="13" fill="#c8236f" font-weight="700">cateto</text><text x="256" y="107" font-size="13" fill="#c8236f" font-weight="700">oposto</text>
+<text x="118" y="78" font-size="13" fill="#0f1d2b" text-anchor="end" font-weight="700">hipotenusa</text>
+</svg>
+      <table class="ratio"><tr><th style="color:#c8236f">sen θ</th><td>= oposto / hipotenusa</td></tr><tr><th style="color:#0a86b8">cos θ</th><td>= contiguo / hipotenusa</td></tr><tr><th style="color:#a86200">tan θ</th><td>= oposto / contiguo = sen θ / cos θ</td></tr></table>
+      <p>Por que funciona? Se fas o triángulo máis grande sen cambiar o ángulo, os lados crecen na mesma proporción: as divisións non cambian. Por iso dependen só do ángulo.</p></div>
+  </div>
+  <div class="cs-grid" style="margin-top:4mm">
+    <div class="card"><h2>Ángulos que convén ver de memoria</h2>
+      <table class="notable"><thead><tr><th>θ</th><th>rad</th><th class="s">sen</th><th class="c">cos</th><th class="t">tan</th></tr></thead><tbody><tr><th>0°</th><td>0</td><td class="s">0</td><td class="c">1</td><td class="t">0</td></tr><tr><th>30°</th><td>π/6</td><td class="s">1/2</td><td class="c">√3/2</td><td class="t">√3/3</td></tr><tr><th>45°</th><td>π/4</td><td class="s">√2/2</td><td class="c">√2/2</td><td class="t">1</td></tr><tr><th>60°</th><td>π/3</td><td class="s">√3/2</td><td class="c">1/2</td><td class="t">√3</td></tr><tr><th>90°</th><td>π/2</td><td class="s">1</td><td class="c">0</td><td class="t">non existe</td></tr><tr><th>180°</th><td>π</td><td class="s">0</td><td class="c">−1</td><td class="t">0</td></tr><tr><th>270°</th><td>3π/2</td><td class="s">−1</td><td class="c">0</td><td class="t">non existe</td></tr></tbody></table>
+      <p class="small">Truco: sen de 0°, 30°, 45°, 60°, 90° é √0/2, √1/2, √2/2, √3/2, √4/2. O coseno é a mesma lista ao revés.</p></div>
+    <div class="card"><h2>As tres relacións fundamentais</h2>
+      <p class="big"><span style="color:#c8236f">sen²θ</span> + <span style="color:#0a86b8">cos²θ</span> = 1</p><p>É Pitágoras na circunferencia: catetos x e y, hipotenusa 1.</p>
+      <p class="big"><span style="color:#a86200">tan θ</span> = <span style="color:#c8236f">sen θ</span> / <span style="color:#0a86b8">cos θ</span></p><p>A pendente do raio: canto sobe por cada unidade que avanza.</p>
+      <p class="big">1 + tan²θ = 1 / cos²θ</p><p>Sae de dividir a primeira entre cos²θ.</p>
+      <p>Con unha razón e o cuadrante calculas as outras dúas.</p></div>
+  </div>
+</section>
+<section class="sheet new-page">
+  <div class="cs-grid">
+    <div class="card"><h2>Graos e radiáns</h2><p class="big">rad = graos × π / 180</p><p>Un radián é o ángulo que abarca un arco tan longo coma o raio. A volta completa mide 2π rad = 360°.</p></div>
+    <div class="card"><h2>Reducir ao primeiro cuadrante</h2>
+      <table class="ratio"><tr><th>180° − α</th><td>sen = sen α · cos = −cos α</td></tr><tr><th>180° + α</th><td>sen = −sen α · cos = −cos α</td></tr><tr><th>360° − α</th><td>sen = −sen α · cos = cos α</td></tr><tr><th>90° − α</th><td>sen = cos α · cos = sen α</td></tr></table>
+      <p class="small">Non hai que memorizalo: debuxa o punto simétrico na circunferencia e mira que coordenada cambia de signo.</p></div>
+  </div>
+  <div class="cs-grid" style="margin-top:4mm">
+    <div class="card"><h2>Calquera triángulo</h2>
+      <p><b>Teorema do seno</b>: a / sen A = b / sen B = c / sen C</p><p class="small">Úsao se coñeces un lado e o seu ángulo oposto.</p>
+      <p><b>Teorema do coseno</b>: a² = b² + c² − 2bc · cos A</p><p class="small">Úsao con dous lados e o ángulo entre eles, ou cos tres lados. Se A = 90°, é Pitágoras.</p>
+      <p><b>Área</b> = ½ · b · c · sen A</p></div>
+    <div class="card"><h2>Resolver un problema en catro pasos</h2><ol class="steps">
+      <li>Debuxa a situación e marca o ángulo e o ángulo recto.</li>
+      <li>Nomea os lados desde o ángulo: oposto, contiguo, hipotenusa.</li>
+      <li>Elixe a razón que une o que sabes co que buscas.</li>
+      <li>Despexa e comproba se o resultado ten sentido (unidades, tamaño).</li></ol>
+      <p class="small">Exemplo: estás a 40 m dunha torre e ves o alto con 28°. Altura = 40 · tan 28° + 1,6 m dos ollos ≈ 22,9 m.</p></div>
+  </div>
+  <div class="card" style="margin-top:4mm"><h2>Ondas: o círculo que avanza</h2>
+    <svg viewBox="0 0 600 90" class="cs-fig wave" aria-hidden="true"><line x1="10" y1="45" x2="590" y2="45" stroke="#4d5b69"/>
+    <path d="M20 45 L22.8 42.6 L25.6 40.2 L28.4 37.9 L31.2 35.5 L34.0 33.3 L36.8 31.0 L39.6 28.8 L42.4 26.7 L45.2 24.6 L48.0 22.7 L50.8 20.8 L53.6 19.0 L56.4 17.3 L59.2 15.7 L62.0 14.3 L64.8 12.9 L67.6 11.7 L70.4 10.6 L73.2 9.7 L76.0 8.9 L78.8 8.2 L81.6 7.7 L84.4 7.3 L87.2 7.1 L90.0 7.0 L92.8 7.1 L95.6 7.3 L98.4 7.7 L101.2 8.2 L104.0 8.9 L106.8 9.7 L109.6 10.6 L112.4 11.7 L115.2 12.9 L118.0 14.3 L120.8 15.7 L123.6 17.3 L126.4 19.0 L129.2 20.8 L132.0 22.7 L134.8 24.6 L137.6 26.7 L140.4 28.8 L143.2 31.0 L146.0 33.3 L148.8 35.5 L151.6 37.9 L154.4 40.2 L157.2 42.6 L160.0 45.0 L162.8 47.4 L165.6 49.8 L168.4 52.1 L171.2 54.5 L174.0 56.7 L176.8 59.0 L179.6 61.2 L182.4 63.3 L185.2 65.4 L188.0 67.3 L190.8 69.2 L193.6 71.0 L196.4 72.7 L199.2 74.3 L202.0 75.7 L204.8 77.1 L207.6 78.3 L210.4 79.4 L213.2 80.3 L216.0 81.1 L218.8 81.8 L221.6 82.3 L224.4 82.7 L227.2 82.9 L230.0 83.0 L232.8 82.9 L235.6 82.7 L238.4 82.3 L241.2 81.8 L244.0 81.1 L246.8 80.3 L249.6 79.4 L252.4 78.3 L255.2 77.1 L258.0 75.7 L260.8 74.3 L263.6 72.7 L266.4 71.0 L269.2 69.2 L272.0 67.3 L274.8 65.4 L277.6 63.3 L280.4 61.2 L283.2 59.0 L286.0 56.7 L288.8 54.5 L291.6 52.1 L294.4 49.8 L297.2 47.4 L300.0 45.0 L302.8 42.6 L305.6 40.2 L308.4 37.9 L311.2 35.5 L314.0 33.3 L316.8 31.0 L319.6 28.8 L322.4 26.7 L325.2 24.6 L328.0 22.7 L330.8 20.8 L333.6 19.0 L336.4 17.3 L339.2 15.7 L342.0 14.3 L344.8 12.9 L347.6 11.7 L350.4 10.6 L353.2 9.7 L356.0 8.9 L358.8 8.2 L361.6 7.7 L364.4 7.3 L367.2 7.1 L370.0 7.0 L372.8 7.1 L375.6 7.3 L378.4 7.7 L381.2 8.2 L384.0 8.9 L386.8 9.7 L389.6 10.6 L392.4 11.7 L395.2 12.9 L398.0 14.3 L400.8 15.7 L403.6 17.3 L406.4 19.0 L409.2 20.8 L412.0 22.7 L414.8 24.6 L417.6 26.7 L420.4 28.8 L423.2 31.0 L426.0 33.3 L428.8 35.5 L431.6 37.9 L434.4 40.2 L437.2 42.6 L440.0 45.0 L442.8 47.4 L445.6 49.8 L448.4 52.1 L451.2 54.5 L454.0 56.7 L456.8 59.0 L459.6 61.2 L462.4 63.3 L465.2 65.4 L468.0 67.3 L470.8 69.2 L473.6 71.0 L476.4 72.7 L479.2 74.3 L482.0 75.7 L484.8 77.1 L487.6 78.3 L490.4 79.4 L493.2 80.3 L496.0 81.1 L498.8 81.8 L501.6 82.3 L504.4 82.7 L507.2 82.9 L510.0 83.0 L512.8 82.9 L515.6 82.7 L518.4 82.3 L521.2 81.8 L524.0 81.1 L526.8 80.3 L529.6 79.4 L532.4 78.3 L535.2 77.1 L538.0 75.7 L540.8 74.3 L543.6 72.7 L546.4 71.0 L549.2 69.2 L552.0 67.3 L554.8 65.4 L557.6 63.3 L560.4 61.2 L563.2 59.0 L566.0 56.7 L568.8 54.5 L571.6 52.1 L574.4 49.8 L577.2 47.4 L580.0 45.0" fill="none" stroke="#c8236f" stroke-width="3"/>
+    <path d="M20 7 L22.8 7.1 L25.6 7.3 L28.4 7.7 L31.2 8.2 L34.0 8.9 L36.8 9.7 L39.6 10.6 L42.4 11.7 L45.2 12.9 L48.0 14.3 L50.8 15.7 L53.6 17.3 L56.4 19.0 L59.2 20.8 L62.0 22.7 L64.8 24.6 L67.6 26.7 L70.4 28.8 L73.2 31.0 L76.0 33.3 L78.8 35.5 L81.6 37.9 L84.4 40.2 L87.2 42.6 L90.0 45.0 L92.8 47.4 L95.6 49.8 L98.4 52.1 L101.2 54.5 L104.0 56.7 L106.8 59.0 L109.6 61.2 L112.4 63.3 L115.2 65.4 L118.0 67.3 L120.8 69.2 L123.6 71.0 L126.4 72.7 L129.2 74.3 L132.0 75.7 L134.8 77.1 L137.6 78.3 L140.4 79.4 L143.2 80.3 L146.0 81.1 L148.8 81.8 L151.6 82.3 L154.4 82.7 L157.2 82.9 L160.0 83.0 L162.8 82.9 L165.6 82.7 L168.4 82.3 L171.2 81.8 L174.0 81.1 L176.8 80.3 L179.6 79.4 L182.4 78.3 L185.2 77.1 L188.0 75.7 L190.8 74.3 L193.6 72.7 L196.4 71.0 L199.2 69.2 L202.0 67.3 L204.8 65.4 L207.6 63.3 L210.4 61.2 L213.2 59.0 L216.0 56.7 L218.8 54.5 L221.6 52.1 L224.4 49.8 L227.2 47.4 L230.0 45.0 L232.8 42.6 L235.6 40.2 L238.4 37.9 L241.2 35.5 L244.0 33.3 L246.8 31.0 L249.6 28.8 L252.4 26.7 L255.2 24.6 L258.0 22.7 L260.8 20.8 L263.6 19.0 L266.4 17.3 L269.2 15.7 L272.0 14.3 L274.8 12.9 L277.6 11.7 L280.4 10.6 L283.2 9.7 L286.0 8.9 L288.8 8.2 L291.6 7.7 L294.4 7.3 L297.2 7.1 L300.0 7.0 L302.8 7.1 L305.6 7.3 L308.4 7.7 L311.2 8.2 L314.0 8.9 L316.8 9.7 L319.6 10.6 L322.4 11.7 L325.2 12.9 L328.0 14.3 L330.8 15.7 L333.6 17.3 L336.4 19.0 L339.2 20.8 L342.0 22.7 L344.8 24.6 L347.6 26.7 L350.4 28.8 L353.2 31.0 L356.0 33.3 L358.8 35.5 L361.6 37.9 L364.4 40.2 L367.2 42.6 L370.0 45.0 L372.8 47.4 L375.6 49.8 L378.4 52.1 L381.2 54.5 L384.0 56.7 L386.8 59.0 L389.6 61.2 L392.4 63.3 L395.2 65.4 L398.0 67.3 L400.8 69.2 L403.6 71.0 L406.4 72.7 L409.2 74.3 L412.0 75.7 L414.8 77.1 L417.6 78.3 L420.4 79.4 L423.2 80.3 L426.0 81.1 L428.8 81.8 L431.6 82.3 L434.4 82.7 L437.2 82.9 L440.0 83.0 L442.8 82.9 L445.6 82.7 L448.4 82.3 L451.2 81.8 L454.0 81.1 L456.8 80.3 L459.6 79.4 L462.4 78.3 L465.2 77.1 L468.0 75.7 L470.8 74.3 L473.6 72.7 L476.4 71.0 L479.2 69.2 L482.0 67.3 L484.8 65.4 L487.6 63.3 L490.4 61.2 L493.2 59.0 L496.0 56.7 L498.8 54.5 L501.6 52.1 L504.4 49.8 L507.2 47.4 L510.0 45.0 L512.8 42.6 L515.6 40.2 L518.4 37.9 L521.2 35.5 L524.0 33.3 L526.8 31.0 L529.6 28.8 L532.4 26.7 L535.2 24.6 L538.0 22.7 L540.8 20.8 L543.6 19.0 L546.4 17.3 L549.2 15.7 L552.0 14.3 L554.8 12.9 L557.6 11.7 L560.4 10.6 L563.2 9.7 L566.0 8.9 L568.8 8.2 L571.6 7.7 L574.4 7.3 L577.2 7.1 L580.0 7.0" fill="none" stroke="#0a86b8" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="300" y="86" font-size="12" fill="#4d5b69" text-anchor="middle">2π</text><text x="580" y="86" font-size="12" fill="#4d5b69" text-anchor="end">4π</text>
+    <text x="30" y="14" font-size="13" fill="#c8236f" font-weight="700">y = sen θ</text><text x="140" y="14" font-size="13" fill="#0a86b8" font-weight="700">y = cos θ</text></svg>
+    <p>Se o punto P xira sen parar e debuxas a súa altura no tempo, sae a curva do seno. Repítese cada 2π (o período). A marea, o son ou a corrente alterna seguen curvas así.</p></div>
+</section>
+</article>
+<article lang="es">
+<section class="sheet">
+  <h1>Chuleta de trigonometría</h1>
+  <p class="intro">La trigonometría relaciona ángulos con distancias. Sirve para medir lo que no puedes tocar (una torre, la distancia a un barco) y para describir todo lo que gira o se repite (ondas, mareas, ruedas). No memorices: dibuja la circunferencia y lee en ella.</p>
+  <div class="cs-grid" style="margin-top:3mm">
+    <div class="card"><h2>La circunferencia de radio 1</h2><svg viewBox="-1.45 -1.32 2.95 2.62" class="cs-fig" aria-hidden="true">
+<g stroke="#cfd7df" stroke-width=".006"><line x1="-1" y1="-1.25" x2="-1" y2="1.25"/><line x1="-1.35" y1="-1" x2="1.35" y2="-1"/><line x1="-0.5" y1="-1.25" x2="-0.5" y2="1.25"/><line x1="-1.35" y1="-0.5" x2="1.35" y2="-0.5"/><line x1="0.5" y1="-1.25" x2="0.5" y2="1.25"/><line x1="-1.35" y1="0.5" x2="1.35" y2="0.5"/><line x1="1" y1="-1.25" x2="1" y2="1.25"/><line x1="-1.35" y1="1" x2="1.35" y2="1"/></g>
+<line x1="-1.38" y1="0" x2="1.42" y2="0" stroke="#4d5b69" stroke-width=".012"/><line x1="0" y1="1.28" x2="0" y2="-1.3" stroke="#4d5b69" stroke-width=".012"/>
+<text x="1.36" y="-.05" font-size=".1" font-style="italic" fill="#4d5b69">x</text><text x=".04" y="-1.2" font-size=".1" font-style="italic" fill="#4d5b69">y</text>
+<circle r="1" fill="none" stroke="#4d5b69" stroke-width=".012"/>
+<line x1="1" y1="-1.25" x2="1" y2="1.25" stroke="#a86200" stroke-width=".008" stroke-dasharray=".04 .03" opacity=".6"/>
+<line x1="0" y1="0" x2="1" y2="-0.700" stroke="#a86200" stroke-width=".01" stroke-dasharray=".03 .03"/>
+<line x1="1" y1="0" x2="1" y2="-0.700" stroke="#a86200" stroke-width=".03"/>
+<line x1="0" y1="0" x2="0.819" y2="0" stroke="#0a86b8" stroke-width=".03"/>
+<line x1="0.819" y1="0" x2="0.819" y2="-0.574" stroke="#c8236f" stroke-width=".03"/>
+<line x1="0" y1="0" x2="0.819" y2="-0.574" stroke="#0f1d2b" stroke-width=".016"/>
+<path d="M.2 0A.2 .2 0 0 0 0.164 -0.115" fill="none" stroke="#047a68" stroke-width=".012"/>
+<text x=".25" y="-.05" font-size=".09" fill="#047a68" font-style="italic">θ</text>
+<circle cx="0.819" cy="-0.574" r=".04" fill="#047a68"/>
+<text x="0.410" y=".12" font-size=".085" fill="#0a86b8" text-anchor="middle" font-weight="700">cos θ</text>
+<text x="0.779" y="-0.287" font-size=".085" fill="#c8236f" text-anchor="end" font-weight="700">sen θ</text>
+<text x="1.04" y="-0.350" font-size=".085" fill="#a86200" font-weight="700">tan θ</text>
+<text x="0.310" y="-0.337" font-size=".075" fill="#0f1d2b">1</text>
+<text x="0.839" y="-0.644" font-size=".075" fill="#0f1d2b" font-weight="700">P(cos θ, sen θ)</text>
+<text x="1.03" y=".1" font-size=".07" fill="#4d5b69">1</text><text x="-1.12" y=".1" font-size=".07" fill="#4d5b69">−1</text><text x=".03" y="-1.03" font-size=".07" fill="#4d5b69">1</text><text x=".03" y="1.1" font-size=".07" fill="#4d5b69">−1</text>
+<text x=".7" y="-.85" font-size=".085" fill="#4d5b69" font-weight="700">I  + + +</text><text x="-1.2" y="-.85" font-size=".085" fill="#4d5b69" font-weight="700">II  + − −</text>
+<text x="-1.2" y=".95" font-size=".085" fill="#4d5b69" font-weight="700">III  − − +</text><text x=".55" y=".95" font-size=".085" fill="#4d5b69" font-weight="700">IV  − + −</text>
+</svg>
+      <p class="formula-row"><b style="color:#0a86b8">cos θ = x</b> · <b style="color:#c8236f">sen θ = y</b> · <b style="color:#a86200">tan θ = y / x</b></p>
+      <p>Los números romanos son los cuadrantes; los signos, los de <b style="color:#c8236f">sen</b>, <b style="color:#0a86b8">cos</b> y <b style="color:#a86200">tan</b> en cada uno.</p></div>
+    <div class="card"><h2>En el triángulo rectángulo</h2><svg viewBox="0 0 300 165" class="cs-fig" aria-hidden="true">
+<path d="M20 145 L250 145 L250 30 Z" fill="#e3f5f1"/>
+<line x1="20" y1="145" x2="250" y2="145" stroke="#0a86b8" stroke-width="5" stroke-linecap="round"/>
+<line x1="250" y1="145" x2="250" y2="30" stroke="#c8236f" stroke-width="5" stroke-linecap="round"/>
+<line x1="20" y1="145" x2="250" y2="30" stroke="#0f1d2b" stroke-width="3" stroke-linecap="round"/>
+<path d="M238 145v-12h12" fill="none" stroke="#4d5b69" stroke-width="1.5"/>
+<path d="M60 145A40 40 0 0 0 55.8 127.1" fill="none" stroke="#047a68" stroke-width="2"/>
+<text x="66" y="139" font-size="15" fill="#047a68" font-style="italic" font-weight="700">θ</text>
+<text x="135" y="161" font-size="13" fill="#0a86b8" text-anchor="middle" font-weight="700">cateto contiguo</text>
+<text x="256" y="92" font-size="13" fill="#c8236f" font-weight="700">cateto</text><text x="256" y="107" font-size="13" fill="#c8236f" font-weight="700">opuesto</text>
+<text x="118" y="78" font-size="13" fill="#0f1d2b" text-anchor="end" font-weight="700">hipotenusa</text>
+</svg>
+      <table class="ratio"><tr><th style="color:#c8236f">sen θ</th><td>= opuesto / hipotenusa</td></tr><tr><th style="color:#0a86b8">cos θ</th><td>= contiguo / hipotenusa</td></tr><tr><th style="color:#a86200">tan θ</th><td>= opuesto / contiguo = sen θ / cos θ</td></tr></table>
+      <p>¿Por qué funciona? Si haces el triángulo más grande sin cambiar el ángulo, los lados crecen en la misma proporción: las divisiones no cambian. Por eso dependen solo del ángulo.</p></div>
+  </div>
+  <div class="cs-grid" style="margin-top:4mm">
+    <div class="card"><h2>Ángulos que conviene ver de memoria</h2>
+      <table class="notable"><thead><tr><th>θ</th><th>rad</th><th class="s">sen</th><th class="c">cos</th><th class="t">tan</th></tr></thead><tbody><tr><th>0°</th><td>0</td><td class="s">0</td><td class="c">1</td><td class="t">0</td></tr><tr><th>30°</th><td>π/6</td><td class="s">1/2</td><td class="c">√3/2</td><td class="t">√3/3</td></tr><tr><th>45°</th><td>π/4</td><td class="s">√2/2</td><td class="c">√2/2</td><td class="t">1</td></tr><tr><th>60°</th><td>π/3</td><td class="s">√3/2</td><td class="c">1/2</td><td class="t">√3</td></tr><tr><th>90°</th><td>π/2</td><td class="s">1</td><td class="c">0</td><td class="t">no existe</td></tr><tr><th>180°</th><td>π</td><td class="s">0</td><td class="c">−1</td><td class="t">0</td></tr><tr><th>270°</th><td>3π/2</td><td class="s">−1</td><td class="c">0</td><td class="t">no existe</td></tr></tbody></table>
+      <p class="small">Truco: sen de 0°, 30°, 45°, 60°, 90° es √0/2, √1/2, √2/2, √3/2, √4/2. El coseno es la misma lista al revés.</p></div>
+    <div class="card"><h2>Las tres relaciones fundamentales</h2>
+      <p class="big"><span style="color:#c8236f">sen²θ</span> + <span style="color:#0a86b8">cos²θ</span> = 1</p><p>Es Pitágoras en la circunferencia: catetos x e y, hipotenusa 1.</p>
+      <p class="big"><span style="color:#a86200">tan θ</span> = <span style="color:#c8236f">sen θ</span> / <span style="color:#0a86b8">cos θ</span></p><p>La pendiente del radio: cuánto sube por cada unidad que avanza.</p>
+      <p class="big">1 + tan²θ = 1 / cos²θ</p><p>Sale de dividir la primera entre cos²θ.</p>
+      <p>Con una razón y el cuadrante calculas las otras dos.</p></div>
+  </div>
+</section>
+<section class="sheet new-page">
+  <div class="cs-grid">
+    <div class="card"><h2>Grados y radianes</h2><p class="big">rad = grados × π / 180</p><p>Un radián es el ángulo que abarca un arco tan largo como el radio. La vuelta completa mide 2π rad = 360°.</p></div>
+    <div class="card"><h2>Reducir al primer cuadrante</h2>
+      <table class="ratio"><tr><th>180° − α</th><td>sen = sen α · cos = −cos α</td></tr><tr><th>180° + α</th><td>sen = −sen α · cos = −cos α</td></tr><tr><th>360° − α</th><td>sen = −sen α · cos = cos α</td></tr><tr><th>90° − α</th><td>sen = cos α · cos = sen α</td></tr></table>
+      <p class="small">No hay que memorizarlo: dibuja el punto simétrico en la circunferencia y mira qué coordenada cambia de signo.</p></div>
+  </div>
+  <div class="cs-grid" style="margin-top:4mm">
+    <div class="card"><h2>Cualquier triángulo</h2>
+      <p><b>Teorema del seno</b>: a / sen A = b / sen B = c / sen C</p><p class="small">Úsalo si conoces un lado y su ángulo opuesto.</p>
+      <p><b>Teorema del coseno</b>: a² = b² + c² − 2bc · cos A</p><p class="small">Úsalo con dos lados y el ángulo entre ellos, o con los tres lados. Si A = 90°, es Pitágoras.</p>
+      <p><b>Área</b> = ½ · b · c · sen A</p></div>
+    <div class="card"><h2>Resolver un problema en cuatro pasos</h2><ol class="steps">
+      <li>Dibuja la situación y marca el ángulo y el ángulo recto.</li>
+      <li>Nombra los lados desde el ángulo: opuesto, contiguo, hipotenusa.</li>
+      <li>Elige la razón que une lo que sabes con lo que buscas.</li>
+      <li>Despeja y comprueba si el resultado tiene sentido (unidades, tamaño).</li></ol>
+      <p class="small">Ejemplo: estás a 40 m de una torre y ves lo alto con 28°. Altura = 40 · tan 28° + 1,6 m de los ojos ≈ 22,9 m.</p></div>
+  </div>
+  <div class="card" style="margin-top:4mm"><h2>Ondas: el círculo que avanza</h2>
+    <svg viewBox="0 0 600 90" class="cs-fig wave" aria-hidden="true"><line x1="10" y1="45" x2="590" y2="45" stroke="#4d5b69"/>
+    <path d="M20 45 L22.8 42.6 L25.6 40.2 L28.4 37.9 L31.2 35.5 L34.0 33.3 L36.8 31.0 L39.6 28.8 L42.4 26.7 L45.2 24.6 L48.0 22.7 L50.8 20.8 L53.6 19.0 L56.4 17.3 L59.2 15.7 L62.0 14.3 L64.8 12.9 L67.6 11.7 L70.4 10.6 L73.2 9.7 L76.0 8.9 L78.8 8.2 L81.6 7.7 L84.4 7.3 L87.2 7.1 L90.0 7.0 L92.8 7.1 L95.6 7.3 L98.4 7.7 L101.2 8.2 L104.0 8.9 L106.8 9.7 L109.6 10.6 L112.4 11.7 L115.2 12.9 L118.0 14.3 L120.8 15.7 L123.6 17.3 L126.4 19.0 L129.2 20.8 L132.0 22.7 L134.8 24.6 L137.6 26.7 L140.4 28.8 L143.2 31.0 L146.0 33.3 L148.8 35.5 L151.6 37.9 L154.4 40.2 L157.2 42.6 L160.0 45.0 L162.8 47.4 L165.6 49.8 L168.4 52.1 L171.2 54.5 L174.0 56.7 L176.8 59.0 L179.6 61.2 L182.4 63.3 L185.2 65.4 L188.0 67.3 L190.8 69.2 L193.6 71.0 L196.4 72.7 L199.2 74.3 L202.0 75.7 L204.8 77.1 L207.6 78.3 L210.4 79.4 L213.2 80.3 L216.0 81.1 L218.8 81.8 L221.6 82.3 L224.4 82.7 L227.2 82.9 L230.0 83.0 L232.8 82.9 L235.6 82.7 L238.4 82.3 L241.2 81.8 L244.0 81.1 L246.8 80.3 L249.6 79.4 L252.4 78.3 L255.2 77.1 L258.0 75.7 L260.8 74.3 L263.6 72.7 L266.4 71.0 L269.2 69.2 L272.0 67.3 L274.8 65.4 L277.6 63.3 L280.4 61.2 L283.2 59.0 L286.0 56.7 L288.8 54.5 L291.6 52.1 L294.4 49.8 L297.2 47.4 L300.0 45.0 L302.8 42.6 L305.6 40.2 L308.4 37.9 L311.2 35.5 L314.0 33.3 L316.8 31.0 L319.6 28.8 L322.4 26.7 L325.2 24.6 L328.0 22.7 L330.8 20.8 L333.6 19.0 L336.4 17.3 L339.2 15.7 L342.0 14.3 L344.8 12.9 L347.6 11.7 L350.4 10.6 L353.2 9.7 L356.0 8.9 L358.8 8.2 L361.6 7.7 L364.4 7.3 L367.2 7.1 L370.0 7.0 L372.8 7.1 L375.6 7.3 L378.4 7.7 L381.2 8.2 L384.0 8.9 L386.8 9.7 L389.6 10.6 L392.4 11.7 L395.2 12.9 L398.0 14.3 L400.8 15.7 L403.6 17.3 L406.4 19.0 L409.2 20.8 L412.0 22.7 L414.8 24.6 L417.6 26.7 L420.4 28.8 L423.2 31.0 L426.0 33.3 L428.8 35.5 L431.6 37.9 L434.4 40.2 L437.2 42.6 L440.0 45.0 L442.8 47.4 L445.6 49.8 L448.4 52.1 L451.2 54.5 L454.0 56.7 L456.8 59.0 L459.6 61.2 L462.4 63.3 L465.2 65.4 L468.0 67.3 L470.8 69.2 L473.6 71.0 L476.4 72.7 L479.2 74.3 L482.0 75.7 L484.8 77.1 L487.6 78.3 L490.4 79.4 L493.2 80.3 L496.0 81.1 L498.8 81.8 L501.6 82.3 L504.4 82.7 L507.2 82.9 L510.0 83.0 L512.8 82.9 L515.6 82.7 L518.4 82.3 L521.2 81.8 L524.0 81.1 L526.8 80.3 L529.6 79.4 L532.4 78.3 L535.2 77.1 L538.0 75.7 L540.8 74.3 L543.6 72.7 L546.4 71.0 L549.2 69.2 L552.0 67.3 L554.8 65.4 L557.6 63.3 L560.4 61.2 L563.2 59.0 L566.0 56.7 L568.8 54.5 L571.6 52.1 L574.4 49.8 L577.2 47.4 L580.0 45.0" fill="none" stroke="#c8236f" stroke-width="3"/>
+    <path d="M20 7 L22.8 7.1 L25.6 7.3 L28.4 7.7 L31.2 8.2 L34.0 8.9 L36.8 9.7 L39.6 10.6 L42.4 11.7 L45.2 12.9 L48.0 14.3 L50.8 15.7 L53.6 17.3 L56.4 19.0 L59.2 20.8 L62.0 22.7 L64.8 24.6 L67.6 26.7 L70.4 28.8 L73.2 31.0 L76.0 33.3 L78.8 35.5 L81.6 37.9 L84.4 40.2 L87.2 42.6 L90.0 45.0 L92.8 47.4 L95.6 49.8 L98.4 52.1 L101.2 54.5 L104.0 56.7 L106.8 59.0 L109.6 61.2 L112.4 63.3 L115.2 65.4 L118.0 67.3 L120.8 69.2 L123.6 71.0 L126.4 72.7 L129.2 74.3 L132.0 75.7 L134.8 77.1 L137.6 78.3 L140.4 79.4 L143.2 80.3 L146.0 81.1 L148.8 81.8 L151.6 82.3 L154.4 82.7 L157.2 82.9 L160.0 83.0 L162.8 82.9 L165.6 82.7 L168.4 82.3 L171.2 81.8 L174.0 81.1 L176.8 80.3 L179.6 79.4 L182.4 78.3 L185.2 77.1 L188.0 75.7 L190.8 74.3 L193.6 72.7 L196.4 71.0 L199.2 69.2 L202.0 67.3 L204.8 65.4 L207.6 63.3 L210.4 61.2 L213.2 59.0 L216.0 56.7 L218.8 54.5 L221.6 52.1 L224.4 49.8 L227.2 47.4 L230.0 45.0 L232.8 42.6 L235.6 40.2 L238.4 37.9 L241.2 35.5 L244.0 33.3 L246.8 31.0 L249.6 28.8 L252.4 26.7 L255.2 24.6 L258.0 22.7 L260.8 20.8 L263.6 19.0 L266.4 17.3 L269.2 15.7 L272.0 14.3 L274.8 12.9 L277.6 11.7 L280.4 10.6 L283.2 9.7 L286.0 8.9 L288.8 8.2 L291.6 7.7 L294.4 7.3 L297.2 7.1 L300.0 7.0 L302.8 7.1 L305.6 7.3 L308.4 7.7 L311.2 8.2 L314.0 8.9 L316.8 9.7 L319.6 10.6 L322.4 11.7 L325.2 12.9 L328.0 14.3 L330.8 15.7 L333.6 17.3 L336.4 19.0 L339.2 20.8 L342.0 22.7 L344.8 24.6 L347.6 26.7 L350.4 28.8 L353.2 31.0 L356.0 33.3 L358.8 35.5 L361.6 37.9 L364.4 40.2 L367.2 42.6 L370.0 45.0 L372.8 47.4 L375.6 49.8 L378.4 52.1 L381.2 54.5 L384.0 56.7 L386.8 59.0 L389.6 61.2 L392.4 63.3 L395.2 65.4 L398.0 67.3 L400.8 69.2 L403.6 71.0 L406.4 72.7 L409.2 74.3 L412.0 75.7 L414.8 77.1 L417.6 78.3 L420.4 79.4 L423.2 80.3 L426.0 81.1 L428.8 81.8 L431.6 82.3 L434.4 82.7 L437.2 82.9 L440.0 83.0 L442.8 82.9 L445.6 82.7 L448.4 82.3 L451.2 81.8 L454.0 81.1 L456.8 80.3 L459.6 79.4 L462.4 78.3 L465.2 77.1 L468.0 75.7 L470.8 74.3 L473.6 72.7 L476.4 71.0 L479.2 69.2 L482.0 67.3 L484.8 65.4 L487.6 63.3 L490.4 61.2 L493.2 59.0 L496.0 56.7 L498.8 54.5 L501.6 52.1 L504.4 49.8 L507.2 47.4 L510.0 45.0 L512.8 42.6 L515.6 40.2 L518.4 37.9 L521.2 35.5 L524.0 33.3 L526.8 31.0 L529.6 28.8 L532.4 26.7 L535.2 24.6 L538.0 22.7 L540.8 20.8 L543.6 19.0 L546.4 17.3 L549.2 15.7 L552.0 14.3 L554.8 12.9 L557.6 11.7 L560.4 10.6 L563.2 9.7 L566.0 8.9 L568.8 8.2 L571.6 7.7 L574.4 7.3 L577.2 7.1 L580.0 7.0" fill="none" stroke="#0a86b8" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="300" y="86" font-size="12" fill="#4d5b69" text-anchor="middle">2π</text><text x="580" y="86" font-size="12" fill="#4d5b69" text-anchor="end">4π</text>
+    <text x="30" y="14" font-size="13" fill="#c8236f" font-weight="700">y = sen θ</text><text x="140" y="14" font-size="13" fill="#0a86b8" font-weight="700">y = cos θ</text></svg>
+    <p>Si el punto P gira sin parar y dibujas su altura en el tiempo, sale la curva del seno. Se repite cada 2π (el periodo). La marea, el sonido o la corriente alterna siguen curvas así.</p></div>
+</section>
+</article>
+</body>
+</html>

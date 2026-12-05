@@ -123,3 +123,5 @@
 .calc p { margin: .2rem 0; font-size: 1.05rem; }
 .calc b { color: var(--accent); font-size: 1.2rem; }
 .calc .soft { font-size: .9rem; margin-top: .7rem; }
+/* ao arrastrar non se seleccionan as letras dos eixos */
+#unit, #sim, #wave, #tower { user-select: none; -webkit-user-select: none; }

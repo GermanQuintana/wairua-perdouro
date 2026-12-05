@@ -34,13 +34,15 @@
         <div class="toolbar">
           <div class="switch" role="group" data-t-aria="viewGroup"><button type="button" data-view="lewis" data-t="viewLewis">Electróns</button><button type="button" data-view="3d" data-t="view3d">Modelo 3D</button></div>
           <div class="tools" data-for="lewis">
-            <button type="button" class="btn small" id="form-bond" data-t="formBtn">Ver como se forma</button>
+            <div class="switch" role="group" data-t-aria="stageGroup"><button type="button" data-stage="after" data-t="stageAfter">Unidos</button><button type="button" data-stage="compare" data-t="stageCompare">Antes e despois</button></div>
+            <button type="button" class="btn small" id="form-bond" data-t="formBtn">Animar</button>
             <div class="switch" role="group" data-t-aria="pairsGroup"><button type="button" data-pairs="dots" data-t="pairsDots">Pares en puntos</button><button type="button" data-pairs="lines" data-t="pairsLines">Pares en liñas</button></div>
           </div>
           <div class="tools" data-for="3d" hidden>
             <span class="tool-label" data-t="rotate">Xirar</span>
             <button type="button" class="axis x" data-turn="x" data-t-aria="turnX">X</button><button type="button" class="axis y" data-turn="y" data-t-aria="turnY">Y</button><button type="button" class="axis z" data-turn="z" data-t-aria="turnZ">Z</button>
             <button type="button" class="btn small" id="spin" aria-pressed="false" data-t="spin">Xiro continuo</button>
+            <button type="button" class="btn small" id="e3d" aria-pressed="true" data-t="e3d">Electróns</button>
             <button type="button" class="btn small" id="reset3d" data-t="reset">Recolocar</button>
             <button type="button" class="btn small" id="lattice" aria-pressed="false" hidden data-t="lattice">Ver a rede</button>
           </div>
@@ -58,6 +60,7 @@
         <label class="fam-select"><span data-t="familyLabel">Familia</span><select id="family-select"></select></label>
         <div class="chips" id="examples" role="group" data-t-aria="examplesGroup"></div>
         <div class="identity"><p id="formula" class="formula"></p><p id="cname" class="cname"></p><p id="rule" class="rule"></p></div>
+        <div class="bond-types" id="bond-types"></div>
         <div class="count" id="count"></div>
       </aside>
     </div>

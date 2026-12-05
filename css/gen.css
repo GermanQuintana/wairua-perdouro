@@ -68,7 +68,7 @@
 .trna-body { fill: color-mix(in srgb, var(--accent) 35%, var(--raise)); stroke: var(--accent); stroke-width: 1.5; }
 .anticodon { font: 700 12px var(--mono); fill: var(--ink-soft); }
 .aa { stroke: rgb(0 0 0 / .4); }
-.aa-text { text-anchor: middle; font: 800 10.5px var(--text); fill: #0b141c; }
+.aa-text { text-anchor: middle; font: 800 11px var(--text); fill: #0b141c; }
 .peptide { stroke: var(--ink-soft); stroke-width: 3; }
 .stop-label { text-anchor: middle; font: 800 18px var(--display); fill: var(--bad); }
 

@@ -98,3 +98,27 @@ body.no-scroll { overflow: hidden; }
 @keyframes pop { from { transform: scale(.4); opacity: 0; } }
 .salt .formula { text-align: center; }
 .salt #salt-explain { text-align: center; margin-inline: auto; }
+
+/* Tipos de enlace: iónico discontinuo, covalente continuo, coordinado con frecha */
+.lw-bond.dative { stroke: var(--accent); }
+.lw-arrowhead { fill: var(--accent); }
+.lw-ionic { stroke: var(--ink-soft); stroke-width: 2; stroke-dasharray: 6 6; }
+.lw-ionic-label { font: 600 12px var(--text); fill: var(--ink-soft); text-anchor: middle; }
+.lw-move { fill: none; stroke-width: 1.8; stroke-dasharray: 4 4; opacity: .9; }
+.lw-movehead { fill: var(--ink-soft); }
+.lw-step { stroke: var(--ink-faint); stroke-width: 3; fill: none; }
+.lw-stage-label { font: 700 15px var(--display); fill: var(--ink-soft); text-anchor: middle; }
+.lw-before .lw-atom circle { stroke-dasharray: 3 3; }
+
+.bond-types { border-top: 1px solid var(--line); padding-top: 1rem; }
+.bond-types ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .7rem; }
+.bond-types li { display: grid; grid-template-columns: 44px 1fr; gap: .7rem; align-items: start; }
+.bond-types li strong { display: block; font-size: .95rem; }
+.bond-types li span { color: var(--ink-soft); font-size: .9rem; }
+.bt-glyph { width: 40px; height: 12px; margin-top: .35rem; }
+.bt-glyph line { stroke: var(--ink); stroke-width: 2.2; }
+.bt-glyph.ionic line { stroke: var(--ink-soft); stroke-dasharray: 5 4; }
+.bt-glyph.dative line { stroke: var(--accent); }
+.bt-glyph.dative path { fill: var(--accent); }
+.count .how { display: block; font-size: .82rem; color: var(--ink-faint); margin: .1rem 0 .3rem; }
+.count .term { white-space: nowrap; }

@@ -27,8 +27,8 @@ const copy = {
   measureIntro: ['Afástate, mide o ángulo co que ves o alto e aplica a tanxente: altura = distancia × tan α + altura dos teus ollos.', 'Aléjate, mide el ángulo con el que ves lo alto y aplica la tangente: altura = distancia × tan α + altura de tus ojos.'],
   distance: ['Distancia', 'Distancia'], elevation: ['Ángulo de elevación α', 'Ángulo de elevación α'],
   offlineTitle: ['Agora, en papel', 'Ahora, en papel'],
-  offline: ['Puntos da circunferencia, signos, unha torre, unha rampla, un barco e a sombra de Spot. As solucións están na versión para docentes e familias.', 'Puntos de la circunferencia, signos, una torre, una rampa, un barco y la sombra de Spot. Las soluciones están en la versión para docentes y familias.'],
-  taskPdf: ['Tarefa (PDF)', 'Tarea (PDF)'], taskOnline: ['Ver a tarefa en liña', 'Ver la tarea en línea'],
+  offline: ['A chuleta resume en dúas páxinas o círculo, as razóns, os ángulos notables e os teoremas do seno e do coseno. A tarefa: puntos da circunferencia, signos, unha torre, unha rampla, un barco e a sombra de Spot. As solucións están na versión para docentes e familias.', 'La chuleta resume en dos páginas el círculo, las razones, los ángulos notables y los teoremas del seno y del coseno. La tarea: puntos de la circunferencia, signos, una torre, una rampa, un barco y la sombra de Spot. Las soluciones están en la versión para docentes y familias.'],
+  taskPdf: ['Tarefa (PDF)', 'Tarea (PDF)'], sheetPdf: ['Chuleta (PDF)', 'Chuleta (PDF)'], sheetOnline: ['Ver a chuleta en liña', 'Ver la chuleta en línea'], taskOnline: ['Ver a tarefa en liña', 'Ver la tarea en línea'],
 };
 setupPage({ copy, base: '../', current: 'apps' });
 const $ = q => document.querySelector(q);
@@ -74,7 +74,8 @@ function unit() {
   svg.append(svgEl('line', { x1: c, y1: 0, x2: c, y2: -s, class: 'seg sin' }));
   svg.append(svgEl('line', { x1: 0, y1: 0, x2: P[0], y2: P[1], class: 'radius' }));
   svg.append(svgEl('text', { x: c / 2, y: s >= 0 ? .13 : -.06, class: 'seg-label cos', 'text-anchor': 'middle' }, 'cos θ'));
-  svg.append(svgEl('text', { x: c + (c >= 0 ? .05 : -.05), y: -s / 2 + .03, class: 'seg-label sin', 'text-anchor': c >= 0 ? 'start' : 'end' }, 'sen θ'));
+  // sen θ vai polo lado de dentro do segmento (cara ao eixo y) para non chocar coa tanxente, que vive en x = 1
+  svg.append(svgEl('text', { x: c + (c >= 0 ? -.05 : .05), y: -s / 2 + .03, class: 'seg-label sin', 'text-anchor': c >= 0 ? 'end' : 'start' }, 'sen θ'));
   svg.append(svgEl('text', { x: c / 2 - s * .09, y: -s / 2 - c * .09, class: 'seg-label r', 'text-anchor': 'middle' }, '1'));
   // arco do ángulo
   const ar = .22, large = theta % 360 > 180 ? 1 : 0;
@@ -234,6 +235,6 @@ function tower() {
 $('#m-dist').addEventListener('input', e => { mDist = Number(e.target.value); tower(); });
 $('#m-angle').addEventListener('input', e => { mAngle = Number(e.target.value); tower(); });
 
-onChange(() => { uses(); unit(); presets(); sim(); wave(); tower(); $('#spin').textContent = t(spinning ? copy.stop : copy.spin); $('#wave-play').textContent = t(wavePlaying ? copy.pause : copy.play); $('#dl-task').href = `../descargas/trigonometria-tarefa-${state.lang}.pdf`; });
+onChange(() => { uses(); unit(); presets(); sim(); wave(); tower(); $('#spin').textContent = t(spinning ? copy.stop : copy.spin); $('#wave-play').textContent = t(wavePlaying ? copy.pause : copy.play); $('#dl-task').href = `../descargas/trigonometria-tarefa-${state.lang}.pdf`; $('#dl-sheet').href = `../descargas/trigonometria-chuleta-${state.lang}.pdf`; });
 render();
 if (wavePlaying) waveRaf = requestAnimationFrame(waveLoop);

@@ -46,5 +46,6 @@ export const tasks = [
   { app: 'chem', course: 'bach1', title: ['Chuleta de formulación', 'Chuleta de formulación'], time: ['Consulta', 'Consulta'], student: 'descargas/formulacion-chuleta', page: 'tarefas/formulacion-chuleta.html', sheet: true },
   { app: 'gen', course: 'bach1', title: ['Do ADN á proteína', 'Del ADN a la proteína'], time: ['35 min', '35 min'], student: 'descargas/xenetica-tarefa', key: 'descargas/xenetica-solucions', page: 'tarefas/xenetica.html' },
   { app: 'math', course: 'bach1', title: ['Trigonometría: medir sen tocar', 'Trigonometría: medir sin tocar'], time: ['40 min', '40 min'], student: 'descargas/trigonometria-tarefa', key: 'descargas/trigonometria-solucions', page: 'tarefas/trigonometria.html' },
+  { app: 'math', course: 'bach1', title: ['Chuleta de trigonometría', 'Chuleta de trigonometría'], time: ['Consulta', 'Consulta'], student: 'descargas/trigonometria-chuleta', page: 'tarefas/trigonometria-chuleta.html', sheet: true },
   { app: 'science', course: 'all', title: ['As pegadas da marea', 'Las huellas de la marea'], time: ['25 min', '25 min'], student: 'descargas/marea-tarefa', page: 'tarefas/marea.html' },
 ];

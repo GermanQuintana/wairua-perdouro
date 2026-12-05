@@ -18,7 +18,7 @@ const copy = {
   labTitle: ['Mira dentro da fórmula', 'Mira dentro de la fórmula'],
   labIntro: ['Escolle un composto. Na vista de electróns, cada punto é un electrón e a súa cor di de que átomo saíu. Na vista 3D ves a forma real da molécula.', 'Elige un compuesto. En la vista de electrones, cada punto es un electrón y su color dice de qué átomo salió. En la vista 3D ves la forma real de la molécula.'],
   viewGroup: ['Vista', 'Vista'], viewLewis: ['Electróns', 'Electrones'], view3d: ['Modelo 3D', 'Modelo 3D'],
-  formBtn: ['Ver como se forma', 'Ver cómo se forma'], pairsGroup: ['Como mostrar os pares', 'Cómo mostrar los pares'], pairsDots: ['Pares en puntos', 'Pares en puntos'], pairsLines: ['Pares en liñas', 'Pares en líneas'],
+  formBtn: ['Animar', 'Animar'], stageGroup: ['Que mostrar', 'Qué mostrar'], stageAfter: ['Unidos', 'Unidos'], stageCompare: ['Antes e despois', 'Antes y después'], e3d: ['Electróns', 'Electrones'], pairsGroup: ['Como mostrar os pares', 'Cómo mostrar los pares'], pairsDots: ['Pares en puntos', 'Pares en puntos'], pairsLines: ['Pares en liñas', 'Pares en líneas'],
   rotate: ['Xirar', 'Girar'], turnX: ['Xirar 90° arredor do eixo X', 'Girar 90° alrededor del eje X'], turnY: ['Xirar 90° arredor do eixo Y', 'Girar 90° alrededor del eje Y'], turnZ: ['Xirar 90° arredor do eixo Z', 'Girar 90° alrededor del eje Z'],
   spin: ['Xiro continuo', 'Giro continuo'], reset: ['Recolocar', 'Recolocar'], lattice: ['Ver a rede', 'Ver la red'],
   zoomIn: ['Ampliar', 'Ampliar'], zoomOut: ['Reducir', 'Reducir'], expand: ['Pantalla completa', 'Pantalla completa'],
@@ -35,7 +35,7 @@ const copy = {
 setupPage({ copy, base: '../', current: 'apps' });
 
 const $ = q => document.querySelector(q);
-let branch = 'inorganic', familyIndex = 0, exampleIndex = 0, view = 'lewis', pairs = 'dots', zoom = 1, highlight = null, lattice = false, animating = false;
+let stage = 'after', branch = 'inorganic', familyIndex = 0, exampleIndex = 0, view = 'lewis', pairs = 'dots', zoom = 1, highlight = null, lattice = false, animating = false;
 let quizIndex = 0, answered = false, score = 0, rounds = 0;
 const lewis = createLewis($('#lewis'));
 const viewer = createViewer($('#viewer3d'), { onChange: ({ spin }) => $('#spin').setAttribute('aria-pressed', String(spin)) });
@@ -63,9 +63,9 @@ function countPanel() {
     return { e, n, v };
   });
   const total = parts.reduce((x, p) => x + p.n * p.v, 0);
-  const sum = parts.map(p => `<span class="tag" style="--c:${elements[p.e].color}">${p.e}</span> ${p.n > 1 ? p.n + ' × ' : ''}${p.v}`).join(' + ');
+  const sum = parts.map(p => `<span class="term"><span class="tag" style="--c:${elements[p.e].color}">${p.e}</span> ${p.n} × ${p.v}</span>`).join(' + ');
   const rows = [];
-  rows.push(`<p class="sum"><strong>${t(A.ionic ? ['Electróns que interveñen', 'Electrones que intervienen'] : ['Electróns de valencia', 'Electrones de valencia'])}</strong><br>${sum} = <b>${total}</b></p>`);
+  rows.push(`<p class="sum"><strong>${t(A.ionic ? ['Electróns que interveñen', 'Electrones que intervienen'] : ['Electróns de valencia', 'Electrones de valencia'])}</strong><span class="how">${t(A.ionic ? ['átomos × electróns que cede ou achega cada un', 'átomos × electrones que cede o aporta cada uno'] : ['átomos × electróns de valencia de cada un', 'átomos × electrones de valencia de cada uno'])}</span>${sum} = <b>${total} e⁻</b></p>`);
   if (A.transferred) rows.push(`<p>${t(['O metal cede', 'El metal cede'])} <b>${A.transferred}</b> ${t(A.transferred === 1 ? ['electrón', 'electrón'] : ['electróns', 'electrones'])} ${t(['ao non metal: os puntos coa cor do metal están agora no anión.', 'al no metal: los puntos con el color del metal están ahora en el anión.'])}</p>`);
   if (A.shared) rows.push(`<p>${t(['Pares compartidos', 'Pares compartidos'])}: <b>${A.shared}</b> (${A.shared * 2} e⁻) · ${t(['Pares libres', 'Pares libres'])}: <b>${A.lone / 2}</b> (${A.lone} e⁻)</p>`);
   // comprobación por tipo de átomo
@@ -86,6 +86,42 @@ function countPanel() {
   if ([...seen.values()].some(({ a, i }) => A.around[i] > 8)) rows.push(`<p class="hint">${t(['O xofre está no 3.º período e pode rodearse de máis de 8 electróns. Tamén se pode debuxar con cargas formais (S⁺–O⁻) cumprindo o octeto; esta é a representación habitual en Bacharelato.', 'El azufre está en el 3.er periodo y puede rodearse de más de 8 electrones. También se puede dibujar con cargas formales (S⁺–O⁻) cumpliendo el octeto; esta es la representación habitual en Bachillerato.'])}</p>`);
   if (s.atoms.some(a => a.q) && !A.ionic) rows.push(`<p class="hint">${t(['No HNO₃ o nitróxeno pon os dous electróns dun enlace (por iso ese par ten dous puntos azuis) e queda con carga formal +; ese osíxeno queda con −.', 'En el HNO₃ el nitrógeno pone los dos electrones de un enlace (por eso ese par tiene dos puntos azules) y queda con carga formal +; ese oxígeno queda con −.'])}</p>`);
   box.innerHTML = rows.join('');
+}
+
+function bondTypes() {
+  const s = structure(), A = analyse(s), rows = [];
+  const ionCharge = frag => s.atoms.filter(a => a.frag === frag).reduce((n, a) => n + a.q, 0);
+  const rank = e => (e === 'H' ? 2 : e === 'O' ? 1 : 0);
+  const ionName = frag => { const ids = s.atoms.filter(a => a.frag === frag); const c = [...countBy(ids.map(a => a.el))].sort((x, y) => rank(x[0]) - rank(y[0])); const q = ionCharge(frag); return c.map(([e, n]) => e + (n > 1 ? String(n).replace(/\d/g, d => '₀₁₂₃₄₅₆₇₈₉'[d]) : '')).join('') + (Math.abs(q) > 1 ? superscript(Math.abs(q)) : '') + (q > 0 ? '⁺' : '⁻'); };
+  const glyph = k => `<svg class="bt-glyph ${k}" viewBox="0 0 40 12" aria-hidden="true">${k === 'ionic' ? '<line x1="2" y1="6" x2="38" y2="6"/>' : k === 'dative' ? '<line x1="2" y1="6" x2="31" y2="6"/><path d="M30 1l8 5-8 5z"/>' : k === 'double' ? '<line x1="2" y1="3" x2="38" y2="3"/><line x1="2" y1="9" x2="38" y2="9"/>' : k === 'triple' ? '<line x1="2" y1="1.5" x2="38" y2="1.5"/><line x1="2" y1="6" x2="38" y2="6"/><line x1="2" y1="10.5" x2="38" y2="10.5"/>' : '<line x1="2" y1="6" x2="38" y2="6"/>'}</svg>`;
+  if (A.ionic) {
+    const frags = [...new Set(s.atoms.map(a => a.frag))];
+    const cat = [...new Set(frags.filter(f => ionCharge(f) > 0).map(ionName))], an = [...new Set(frags.filter(f => ionCharge(f) < 0).map(ionName))];
+    rows.push({ k: 'ionic', name: t(['Iónico', 'Iónico']), text: `${cat.join(', ')} ${t(['e', 'y'])} ${an.join(', ')}: ` + t(['o metal cede electróns e os ións de carga oposta atráense. Non hai pares compartidos entre eles.', 'el metal cede electrones y los iones de carga opuesta se atraen. No hay pares compartidos entre ellos.']) });
+  }
+  const groups = new Map();
+  s.bonds.forEach(b => {
+    const ea = s.atoms[b.a].el, eb = s.atoms[b.b].el;
+    const dat = b.pairs.find(p => p[0] === p[1]);
+    const inIon = A.ionic && ionCharge(s.atoms[b.a].frag) !== 0;
+    if (dat) {
+      const don = s.atoms[dat[0]].el, acc = dat[0] === b.a ? eb : ea;
+      const key = 'dative|' + don + acc; if (!groups.has(key)) groups.set(key, { k: 'dative', n: 0, label: `${don}→${acc}`, inIon });
+      groups.get(key).n++;
+      if (b.o > 1) { const k2 = 'cov' + (b.o - 1) + '|' + [ea, eb].sort().join(''); if (!groups.has(k2)) groups.set(k2, { k: ['single', 'double', 'triple'][b.o - 2], o: b.o - 1, n: 0, label: [ea, eb].sort().join(['–', '=', '≡'][b.o - 2]), inIon }); groups.get(k2).n++; }
+      return;
+    }
+    const pair = [ea, eb].sort((x, y) => (x === 'C' ? -1 : y === 'C' ? 1 : x.localeCompare(y)));
+    const key = 'cov' + b.o + '|' + pair.join('');
+    if (!groups.has(key)) groups.set(key, { k: ['single', 'double', 'triple'][b.o - 1], o: b.o, n: 0, label: pair.join(['–', '=', '≡'][b.o - 1]), inIon });
+    groups.get(key).n++;
+  });
+  for (const g of groups.values()) {
+    const where = g.inIon ? t([' (dentro do ión)', ' (dentro del ion)']) : '';
+    if (g.k === 'dative') rows.push({ k: 'dative', name: t(['Covalente coordinado', 'Covalente coordinado']), text: `${g.n} × ${g.label}${where}: ` + t(['os dous electróns do par saen do mesmo átomo (frecha).', 'los dos electrones del par salen del mismo átomo (flecha).']) });
+    else rows.push({ k: g.k, name: t([['Covalente simple', 'Covalente dobre', 'Covalente triplo'][g.o - 1], ['Covalente simple', 'Covalente doble', 'Covalente triple'][g.o - 1]]), text: `${g.n} × ${g.label}${where}: ` + t([[ '1 par compartido; cada átomo pon 1 electrón.', '2 pares compartidos.', '3 pares compartidos.'][g.o - 1], ['1 par compartido; cada átomo pone 1 electrón.', '2 pares compartidos.', '3 pares compartidos.'][g.o - 1]]) });
+  }
+  $('#bond-types').innerHTML = `<p class="sub">${t(['Enlaces neste composto', 'Enlaces en este compuesto'])}</p><ul>${rows.map(r => `<li>${glyph(r.k)}<div><strong>${r.name}</strong><span>${r.text}</span></div></li>`).join('')}</ul>`;
 }
 
 // ——— átomos ———
@@ -160,7 +196,8 @@ function caption(phase) {
   const s = structure(), A = analyse(s);
   const c = $('#caption');
   if (view === '3d') { c.textContent = lattice ? t(['Rede cristalina: cada ión rodéase de 6 de signo contrario. A fórmula só indica a proporción 1:1.', 'Red cristalina: cada ion se rodea de 6 de signo contrario. La fórmula solo indica la proporción 1:1.']) : A.ionic ? t(['Unidade fórmula: ións separados. No sólido real forman unha rede.', 'Unidad fórmula: iones separados. En el sólido real forman una red.']) : t(['Arrastra para xirar en X e Y. Usa os botóns para xirar 90° arredor de cada eixo.', 'Arrastra para girar en X e Y. Usa los botones para girar 90° alrededor de cada eje.']); return; }
-  if (phase === 'before') c.textContent = t(['Antes: cada átomo só, cos seus electróns de valencia.', 'Antes: cada átomo solo, con sus electrones de valencia.']);
+  if (phase === 'after' && stage === 'compare') c.textContent = A.ionic ? t(['Antes, átomos neutros; despois, ións. As frechas indican a onde vai cada electrón que cede o metal, e a liña discontinua é a atracción entre ións.', 'Antes, átomos neutros; después, iones. Las flechas indican adónde va cada electrón que cede el metal, y la línea discontinua es la atracción entre iones.']) : t(['Antes, cada átomo só cos seus electróns de valencia; despois, unidos: cada par compartido ten un electrón de cada átomo.', 'Antes, cada átomo solo con sus electrones de valencia; después, unidos: cada par compartido tiene un electrón de cada átomo.']);
+  else if (phase === 'before') c.textContent = t(['Antes: cada átomo só, cos seus electróns de valencia.', 'Antes: cada átomo solo, con sus electrones de valencia.']);
   else if (phase === 'moving') c.textContent = A.ionic ? t(['O metal cede os seus electróns de valencia ao non metal…', 'El metal cede sus electrones de valencia al no metal…']) : t(['Os átomos achéganse e comparten pares de electróns…', 'Los átomos se acercan y comparten pares de electrones…']);
   else c.textContent = A.ionic ? t(['Despois: ións con cargas opostas que se atraen. Cada punto conserva a cor do átomo do que saíu.', 'Después: iones con cargas opuestas que se atraen. Cada punto conserva el color del átomo del que salió.']) : t(['Cada enlace é un par de electróns; cada átomo achega un, e por iso o par ten dúas cores.', 'Cada enlace es un par de electrones; cada átomo aporta uno, y por eso el par tiene dos colores.']);
 }
@@ -173,7 +210,8 @@ function legend() {
 const hasLattice = () => ['NaCl', 'CaO'].includes(current().f);
 function setStructure() {
   const s = structure();
-  lewis.set(s); lewis.mode(pairs); lewis.highlight(highlight);
+  lewis.labels({ before: t(['Antes: átomos separados', 'Antes: átomos separados']), after: t(['Despois: unidos', 'Después: unidos']), ionic: t(['atracción iónica', 'atracción iónica']) });
+  lewis.set(s); lewis.mode(pairs); lewis.view(stage); lewis.highlight(highlight);
   const lat = lattice && hasLattice();
   viewer.set(lat ? rockSalt(current().f === 'NaCl' ? 'Na' : 'Ca', current().f === 'NaCl' ? 'Cl' : 'O', current().f === 'NaCl' ? 1 : 2) : s);
   viewer.highlight(highlight);
@@ -184,6 +222,7 @@ function setStructure() {
 function drawView() {
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === view)));
   document.querySelectorAll('[data-pairs]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pairs === pairs)));
+  document.querySelectorAll('[data-stage]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stage === stage)));
   document.querySelectorAll('[data-for]').forEach(n => { n.hidden = n.dataset.for !== view; });
   $('#lewis').toggleAttribute('hidden', view !== 'lewis');
   $('#viewer3d').hidden = view !== '3d';
@@ -241,7 +280,7 @@ function salt() {
 }
 
 function draw() {
-  tables(); selector(); setStructure(); drawView(); countPanel(); atomsPanel(); legend(); quiz(); salt();
+  tables(); selector(); setStructure(); drawView(); bondTypes(); countPanel(); atomsPanel(); legend(); quiz(); salt();
   $('#dl-sheet').href = `../descargas/formulacion-chuleta-${state.lang}.pdf`;
   $('#dl-task').href = `../descargas/formulacion-tarefa-${state.lang}.pdf`;
 }
@@ -251,11 +290,13 @@ document.querySelectorAll('[data-branch]').forEach(b => b.addEventListener('clic
 $('#family-select').addEventListener('change', e => { familyIndex = Number(e.target.value); exampleIndex = 0; lattice = false; resetQuiz(); draw(); });
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { view = b.dataset.view; if (view !== '3d') viewer.spin(false); drawView(); }));
 document.querySelectorAll('[data-pairs]').forEach(b => b.addEventListener('click', () => { pairs = b.dataset.pairs; lewis.mode(pairs); drawView(); }));
+document.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { stage = b.dataset.stage; lewis.view(stage); drawView(); }));
+$('#e3d').addEventListener('click', () => { const on = $('#e3d').getAttribute('aria-pressed') !== 'true'; $('#e3d').setAttribute('aria-pressed', String(on)); viewer.electrons(on); });
 $('#form-bond').addEventListener('click', () => {
   if (animating) return;
   animating = true; caption('before'); $('#form-bond').disabled = true;
   setTimeout(() => caption('moving'), 500);
-  lewis.animate(() => { animating = false; $('#form-bond').disabled = false; lewis.mode(pairs); caption('after'); });
+  lewis.view('after'); lewis.animate(() => { animating = false; $('#form-bond').disabled = false; lewis.view(stage); caption('after'); });
 });
 document.querySelectorAll('[data-turn]').forEach(b => b.addEventListener('click', () => viewer.turn(b.dataset.turn, 90)));
 $('#spin').addEventListener('click', () => viewer.spin(!viewer.spinning));

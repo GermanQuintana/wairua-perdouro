@@ -271,16 +271,17 @@ function drawTl() {
   const floatUp = done ? 1 : 0;
   const stemTop = aY - 22 - 56;
   if (beads.length && !done) svg.append(svgEl('line', { x1: anchorX, y1: 70, x2: anchorX, y2: stemTop, class: 'peptide thin' }));
+  // primeiro os enlaces peptídicos, despois as bólas: a liña nunca tapa as letras
+  const BX = 42, by = 70 - floatUp * 20, bx = j => anchorX - (beads.length - 1 - j) * BX;
+  if (beads.length > 1) svg.append(svgEl('line', { x1: bx(0), y1: by, x2: bx(beads.length - 1), y2: by, class: 'peptide' }));
   beads.forEach((a, j) => {
-    const x = anchorX - (beads.length - 1 - j) * 34, y = 70 - floatUp * 20;
-    if (j) svg.append(svgEl('line', { x1: x - 34, y1: y, x2: x, y2: y, class: 'peptide' }));
-    svg.append(svgEl('circle', { cx: x, cy: y, r: 15, fill: kindColor[amino[a][3]], class: 'aa' }));
-    svg.append(svgEl('text', { x, y: y + 4, class: 'aa-text' }, amino[a][0]));
+    svg.append(svgEl('circle', { cx: bx(j), cy: by, r: 17, fill: kindColor[amino[a][3]], class: 'aa' }));
+    svg.append(svgEl('text', { x: bx(j), y: by + 4, class: 'aa-text' }, amino[a][0]));
   });
   // aminoácido que chega co ARNt
   if (!done && code[cs[k]] !== '*' && f <= .5) {
     const a = code[cs[k]], y = stemTop - 18 - 150 * (1 - smooth(f * 2));
-    svg.append(svgEl('circle', { cx: cx(k), cy: y, r: 15, fill: kindColor[amino[a][3]], class: 'aa', opacity: smooth(f * 3) }));
+    svg.append(svgEl('circle', { cx: cx(k), cy: y, r: 17, fill: kindColor[amino[a][3]], class: 'aa', opacity: smooth(f * 3) }));
     svg.append(svgEl('text', { x: cx(k), y: y + 4, class: 'aa-text', opacity: smooth(f * 3) }, amino[a][0]));
   }
   if (!done && code[cs[k]] === '*') svg.append(svgEl('text', { x: cx(k), y: aY - 30, class: 'stop-label', opacity: smooth(f * 3) }, 'STOP'));
